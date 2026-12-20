@@ -10,12 +10,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AZOOP TECHNOLOGIES SYSTEMS LLP">
   <meta property="og:title" content="AZOOP TECHNOLOGIES SYSTEMS LLP | Engineering Tomorrow">
-  <meta property="og:description" content="We transform ambitious ideas into meaningful digital products, intelligent systems and scalable technology.">
+  <meta property="og:description" content="We transform ambitious ideas into intelligent software, digital products and scalable technology solutions.">
   <meta property="og:url" content="https://azoop.in/">
   <meta property="og:image" content="https://azoop.in/assets/azoop-banner.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AZOOP TECHNOLOGIES SYSTEMS LLP | Engineering Tomorrow">
-  <meta name="twitter:description" content="We transform ambitious ideas into meaningful digital products, intelligent systems and scalable technology.">
+  <meta name="twitter:description" content="We transform ambitious ideas into intelligent software, digital products and scalable technology solutions.">
   <meta name="twitter:image" content="https://azoop.in/assets/azoop-banner.webp">
   <link rel="icon" href="assets/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon-192.png">
@@ -23,6 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/multiverse.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,9 +35,11 @@
   }
   </script>
 </head>
-<body>
+<body class="multiverse">
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" id="progress"></div>
+  <div class="world-fallback" aria-hidden="true"></div>
+  <canvas id="multiverseCanvas" aria-hidden="true" hidden></canvas>
 
   <header class="site-header">
     <nav class="nav" aria-label="Primary">
@@ -57,463 +60,136 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="home">
-      <svg class="hero-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="pathGlow" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#0b6ec4"/>
-            <stop offset="1" stop-color="#f08a12"/>
-          </linearGradient>
-        </defs>
-        <rect width="1440" height="900" fill="#06101c"/>
-        <circle cx="1180" cy="180" r="220" fill="#0b6ec4" opacity="0.12"/>
-        <circle cx="180" cy="760" r="180" fill="#f08a12" opacity="0.08"/>
-        <path d="M80 720 C 280 640, 340 420, 560 390 S 860 520, 1040 300 1280 180, 1380 120" fill="none" stroke="url(#pathGlow)" stroke-width="3"/>
-        <g>
-          <g transform="rotate(14 1070 520)">
-            <rect x="960" y="430" width="210" height="168" rx="18" fill="rgba(11,110,196,0.22)" stroke="rgba(158,208,255,0.45)"/>
-            <rect x="978" y="452" width="84" height="10" rx="5" fill="#9fd0ff"/>
-            <rect x="978" y="476" width="168" height="8" rx="4" fill="rgba(255,255,255,0.22)"/>
-            <rect x="978" y="494" width="142" height="8" rx="4" fill="rgba(255,255,255,0.14)"/>
-            <rect x="978" y="528" width="72" height="46" rx="10" fill="#f08a12"/>
-            <rect x="1060" y="528" width="86" height="46" rx="10" fill="rgba(255,255,255,0.12)"/>
-          </g>
-          <g transform="rotate(-12 220 200)">
-            <rect x="148" y="132" width="148" height="128" rx="16" fill="rgba(240,138,18,0.16)" stroke="rgba(255,209,154,0.4)"/>
-            <circle cx="176" cy="160" r="10" fill="#f08a12"/>
-            <rect x="196" y="154" width="78" height="8" rx="4" fill="rgba(255,255,255,0.35)"/>
-            <rect x="168" y="186" width="108" height="8" rx="4" fill="rgba(255,255,255,0.18)"/>
-            <rect x="168" y="206" width="86" height="8" rx="4" fill="rgba(255,255,255,0.12)"/>
-          </g>
-          <polygon points="1240,620 1330,680 1240,740 1150,680" fill="rgba(11,110,196,0.2)" stroke="rgba(158,208,255,0.4)"/>
-        </g>
-      </svg>
-      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-copy">
+    <section class="world gateway" id="home">
+      <div class="world-hud">
         <p class="eyebrow">AZOOP TECHNOLOGIES SYSTEMS LLP</p>
-        <h1>Ideas don't build themselves.<br><em>We engineer what comes next.</em></h1>
-        <p>AZOOP TECHNOLOGIES transforms ambitious ideas into intelligent software, scalable digital products and reliable technology solutions.</p>
+        <h1>Engineering what comes next.</h1>
+        <p class="lead">We transform ambitious ideas into intelligent software, digital products and scalable technology solutions.</p>
         <div class="hero-actions">
-          <a class="btn light" href="#universe">Explore Our Journey</a>
-          <a class="btn ghost" href="#contact">Build With Us</a>
+          <a class="btn light" href="#universe">Explore the Universe</a>
+          <a class="btn ghost" href="#contact">Build With AZOOP</a>
         </div>
-        <a class="scroll-invite" href="#universe">Scroll to begin the journey</a>
+        <a class="scroll-invite" href="#universe">Scroll to enter the universe</a>
       </div>
-      <p class="hero-stage">01 — The Beginning</p>
     </section>
 
-    <section class="universe" id="universe">
-      <div class="wrap">
-        <div class="section-intro reveal">
-          <p class="eyebrow">The AZOOP Universe</p>
-          <h2>Five destinations across engineering and products.</h2>
-          <p>Choose a destination to see what AZOOP engineers and the product work behind MediTrail.</p>
+    <section class="world" id="universe">
+      <div class="world-hud">
+        <p class="eyebrow">Technology universe</p>
+        <h2>Five destinations in one engineered universe.</h2>
+        <p>Choose a destination to see what AZOOP engineers and the product work behind MediTrail.</p>
+        <div class="destination-rail" role="tablist" aria-label="AZOOP destinations">
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-dest="software">Software Engineering</button>
+          <button type="button" role="tab" aria-selected="false" data-dest="ai">AI &amp; Intelligent Automation</button>
+          <button type="button" role="tab" aria-selected="false" data-dest="cloud">Cloud &amp; DevOps</button>
+          <button type="button" role="tab" aria-selected="false" data-dest="health">Digital Health Technology</button>
+          <button type="button" role="tab" aria-selected="false" data-dest="product">Product Engineering</button>
         </div>
-        <div class="universe-layout">
-          <div class="universe-map" role="tablist" aria-label="AZOOP destinations">
-            <button class="universe-node is-active" type="button" role="tab" aria-selected="true" data-dest="software">Software Engineering</button>
-            <button class="universe-node" type="button" role="tab" aria-selected="false" data-dest="ai">AI &amp; Intelligent Automation</button>
-            <button class="universe-node" type="button" role="tab" aria-selected="false" data-dest="cloud">Cloud &amp; DevOps</button>
-            <button class="universe-node" type="button" role="tab" aria-selected="false" data-dest="health">Digital Health Technology</button>
-            <button class="universe-node" type="button" role="tab" aria-selected="false" data-dest="product">Product Engineering</button>
-          </div>
-          <article class="universe-detail reveal" id="universeDetail" aria-live="polite">
-            <p class="eyebrow">Destination</p>
-            <h3 id="universeTitle">Software Engineering</h3>
-            <p id="universeText">Design and build software that a team can operate, maintain, and extend.</p>
-            <ul id="universeCaps">
-              <li>Custom applications</li>
-              <li>APIs</li>
-              <li>Maintainable codebases</li>
-            </ul>
-            <a class="btn" href="#lab" id="universeMore">Discover more</a>
+        <article class="world-panel" id="universeDetail" aria-live="polite">
+          <p class="eyebrow">Destination</p>
+          <h3 id="universeTitle">Software Engineering</h3>
+          <p id="universeText">Design and build software that a team can operate, maintain, and extend.</p>
+          <ul id="universeCaps">
+            <li>Custom applications</li>
+            <li>APIs</li>
+            <li>Maintainable codebases</li>
+          </ul>
+          <a class="btn" href="#lab" id="universeMore">Discover more</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="world" id="journey">
+      <div class="world-hud">
+        <p class="eyebrow">The AZOOP Journey</p>
+        <h2>From the first question to a product that can keep moving.</h2>
+        <p>The path we follow: Discover, Imagine, Engineer, Launch, Evolve.</p>
+        <div class="journey-inline">
+          <article class="stage" id="discover"><h3>Discover</h3><p>We begin with curiosity: the problem, the people, and the constraint that actually matters.</p></article>
+          <article class="stage" id="imagine"><h3>Imagine</h3><p>We shape a direction before building, so the product has a purpose rather than a feature list.</p></article>
+          <article class="stage" id="engineer"><h3>Engineer</h3><p>We turn that direction into software, systems, and technology that can be operated and maintained.</p></article>
+          <article class="stage" id="launch"><h3>Launch</h3><p>We put the work into use, watch how it behaves, and stay close to the outcome.</p></article>
+          <article class="stage" id="evolve"><h3>Evolve</h3><p>We keep improving the product as the organisation, the users, and the technology change.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world lab" id="lab">
+      <span id="build" class="anchor-alias"></span>
+      <div class="world-hud">
+        <p class="eyebrow">Engineering dimension</p>
+        <h2>From complex ideas to engineered solutions.</h2>
+        <p>A visual path from the first idea through architecture, engineering, validation, and deployment.</p>
+        <ol class="lab-path">
+          <li>Idea</li>
+          <li>Architecture</li>
+          <li>Engineering</li>
+          <li>Validation</li>
+          <li>Deployment</li>
+        </ol>
+        <ul class="lab-caps">
+          <li>Java and Spring Boot</li>
+          <li>Microservices</li>
+          <li>APIs</li>
+          <li>Databases</li>
+          <li>Cloud infrastructure</li>
+          <li>Docker and Kubernetes</li>
+          <li>CI/CD</li>
+          <li>Web and mobile applications</li>
+        </ul>
+        <p class="lab-note">These are engineering disciplines AZOOP works in. This page does not simulate a live deployment.</p>
+        <div class="capability-copy">
+          <article>
+            <h3>Product Engineering</h3>
+            <p>End-to-end engineering of digital products from concept to production.</p>
+          </article>
+          <article>
+            <h3>Custom Software Development</h3>
+            <p>Modern, maintainable and scalable software solutions.</p>
+          </article>
+          <article>
+            <h3>Backend &amp; API Engineering</h3>
+            <p>Secure APIs, Java, Spring Boot, microservices and distributed systems.</p>
+          </article>
+          <article>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Cloud infrastructure, Docker, Kubernetes, automation and CI/CD.</p>
+          </article>
+          <article>
+            <h3>Web &amp; Mobile Applications</h3>
+            <p>Responsive web platforms and mobile experiences.</p>
+          </article>
+          <article>
+            <h3>AI &amp; Intelligent Automation</h3>
+            <p>Practical AI integrations, document intelligence and workflow automation.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="journey" id="journey">
-      <div class="wrap">
-        <div class="section-intro reveal">
-          <p class="eyebrow">The AZOOP Journey</p>
-          <h2>From the first question to a product that can keep moving.</h2>
-          <p>Scroll through the path we follow: Discover, Imagine, Engineer, Launch, Evolve.</p>
-        </div>
-        <div class="journey-layout">
-          <div class="journey-visual" id="journeyVisual" data-active="discover" aria-hidden="true">
-            <div class="journey-card">
-              <p class="journey-kicker">The path</p>
-              <ol class="journey-stops">
-                <li data-stop="discover"><span>01</span> Discover</li>
-                <li data-stop="imagine"><span>02</span> Imagine</li>
-                <li data-stop="engineer"><span>03</span> Engineer</li>
-                <li data-stop="launch"><span>04</span> Launch</li>
-                <li data-stop="evolve"><span>05</span> Evolve</li>
-              </ol>
-              <div class="journey-scenes">
-                <div class="journey-scene" data-scene="discover">
-                  <svg viewBox="0 0 240 168">
-                    <rect width="240" height="168" rx="16" fill="#10233a"/>
-                    <rect x="18" y="22" width="92" height="124" rx="10" fill="#17314d"/>
-                    <rect x="30" y="38" width="48" height="6" rx="3" fill="#9fd0ff"/>
-                    <rect x="30" y="54" width="66" height="5" rx="2.5" fill="#4d6d8c"/>
-                    <rect x="30" y="68" width="58" height="5" rx="2.5" fill="#4d6d8c"/>
-                    <rect x="30" y="82" width="62" height="5" rx="2.5" fill="#4d6d8c"/>
-                    <circle cx="48" cy="116" r="10" fill="#f08a12"/>
-                    <circle cx="72" cy="116" r="10" fill="#0b6ec4"/>
-                    <circle cx="168" cy="78" r="38" fill="none" stroke="#7ec8ff" stroke-width="3"/>
-                    <circle cx="168" cy="78" r="16" fill="#0b6ec4"/>
-                    <path d="M196 106 L220 132" stroke="#f08a12" stroke-width="6" stroke-linecap="round"/>
-                    <rect x="128" y="132" width="78" height="8" rx="4" fill="#f08a12"/>
-                  </svg>
-                </div>
-                <div class="journey-scene" data-scene="imagine">
-                  <svg viewBox="0 0 240 168">
-                    <rect width="240" height="168" rx="16" fill="#10233a"/>
-                    <rect x="18" y="24" width="88" height="120" rx="10" fill="#17314d"/>
-                    <path d="M34 118 C 52 70, 78 70, 94 48" fill="none" stroke="#7ec8ff" stroke-width="3"/>
-                    <circle cx="94" cy="48" r="6" fill="#f08a12"/>
-                    <path d="M118 84 H148" stroke="#f08a12" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M140 74 L152 84 L140 94" fill="none" stroke="#f08a12" stroke-width="3" stroke-linecap="round"/>
-                    <rect x="160" y="36" width="62" height="96" rx="10" fill="#0b6ec4"/>
-                    <rect x="172" y="52" width="38" height="6" rx="3" fill="#ffffff"/>
-                    <rect x="172" y="68" width="38" height="28" rx="6" fill="#084e8c"/>
-                    <rect x="172" y="106" width="26" height="6" rx="3" fill="#ffd19a"/>
-                  </svg>
-                </div>
-                <div class="journey-scene" data-scene="engineer">
-                  <svg viewBox="0 0 240 168">
-                    <rect width="240" height="168" rx="16" fill="#10233a"/>
-                    <rect x="28" y="22" width="184" height="28" rx="8" fill="#0b6ec4"/>
-                    <rect x="40" y="32" width="70" height="8" rx="4" fill="#ffffff"/>
-                    <rect x="28" y="60" width="86" height="40" rx="8" fill="#17314d"/>
-                    <rect x="126" y="60" width="86" height="40" rx="8" fill="#17314d"/>
-                    <rect x="42" y="74" width="42" height="6" rx="3" fill="#9fd0ff"/>
-                    <rect x="140" y="74" width="42" height="6" rx="3" fill="#ffd19a"/>
-                    <path d="M71 100 V118 H120 V100 M169 100 V118" fill="none" stroke="#7ec8ff" stroke-width="2"/>
-                    <rect x="64" y="118" width="112" height="28" rx="8" fill="#f08a12"/>
-                    <rect x="80" y="128" width="56" height="8" rx="4" fill="#07111f"/>
-                  </svg>
-                </div>
-                <div class="journey-scene" data-scene="launch">
-                  <svg viewBox="0 0 240 168">
-                    <rect width="240" height="168" rx="16" fill="#10233a"/>
-                    <rect x="22" y="28" width="128" height="112" rx="12" fill="#17314d"/>
-                    <rect x="22" y="28" width="128" height="22" rx="12" fill="#0b6ec4"/>
-                    <circle cx="36" cy="39" r="3.5" fill="#ffd19a"/>
-                    <circle cx="48" cy="39" r="3.5" fill="#ffffff"/>
-                    <rect x="36" y="64" width="70" height="8" rx="4" fill="#9fd0ff"/>
-                    <rect x="36" y="82" width="96" height="8" rx="4" fill="#4d6d8c"/>
-                    <rect x="36" y="100" width="52" height="22" rx="6" fill="#f08a12"/>
-                    <path d="M162 108 C 176 78, 196 70, 214 46" fill="none" stroke="#7ec8ff" stroke-width="3"/>
-                    <circle cx="214" cy="46" r="8" fill="#f08a12"/>
-                    <circle cx="188" cy="128" r="6" fill="#0b6ec4"/>
-                    <circle cx="214" cy="128" r="6" fill="#9fd0ff"/>
-                  </svg>
-                </div>
-                <div class="journey-scene" data-scene="evolve">
-                  <svg viewBox="0 0 240 168">
-                    <rect width="240" height="168" rx="16" fill="#10233a"/>
-                    <circle cx="120" cy="84" r="46" fill="none" stroke="#1e3b5c" stroke-width="10"/>
-                    <path d="M120 38 A46 46 0 1 1 82 118" fill="none" stroke="#0b6ec4" stroke-width="10" stroke-linecap="round"/>
-                    <path d="M78 108 L74 128 L94 122" fill="none" stroke="#f08a12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="120" cy="84" r="18" fill="#f08a12"/>
-                    <rect x="28" y="28" width="42" height="18" rx="9" fill="#17314d"/>
-                    <rect x="170" y="122" width="42" height="18" rx="9" fill="#0b6ec4"/>
-                    <text x="37" y="41" fill="#9fd0ff" font-size="10" font-family="Outfit, sans-serif">v1</text>
-                    <text x="181" y="135" fill="#ffffff" font-size="10" font-family="Outfit, sans-serif">v3</text>
-                  </svg>
-                </div>
-              </div>
-              <p class="journey-caption" id="journeyCaption">Curiosity first: the problem, the people, the constraint.</p>
-            </div>
-          </div>
-          <div>
-            <article class="stage" id="discover">
-              <div class="stage-index">01</div>
-              <div><h3>Discover</h3><p>We begin with curiosity: the problem, the people, and the constraint that actually matters.</p></div>
-            </article>
-            <article class="stage" id="imagine">
-              <div class="stage-index">02</div>
-              <div><h3>Imagine</h3><p>We shape a direction before building, so the product has a purpose rather than a feature list.</p></div>
-            </article>
-            <article class="stage" id="engineer">
-              <div class="stage-index">03</div>
-              <div><h3>Engineer</h3><p>We turn that direction into software, systems, and technology that can be operated and maintained.</p></div>
-            </article>
-            <article class="stage" id="launch">
-              <div class="stage-index">04</div>
-              <div><h3>Launch</h3><p>We put the work into use, watch how it behaves, and stay close to the outcome.</p></div>
-            </article>
-            <article class="stage" id="evolve">
-              <div class="stage-index">05</div>
-              <div><h3>Evolve</h3><p>We keep improving the product as the organisation, the users, and the technology change.</p></div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="build lab" id="lab">
-      <span id="build" class="anchor-alias"></span>
-      <div class="wrap">
-        <div class="section-intro reveal">
-          <p class="eyebrow">Engineering lab</p>
-          <h2>From complex ideas to engineered solutions.</h2>
-          <p>A delivery path from the first idea through architecture, development, testing, and deployment.</p>
-        </div>
-        <ol class="lab-path reveal">
-          <li>Idea</li>
-          <li>Architecture</li>
-          <li>Development</li>
-          <li>Testing</li>
-          <li>Deployment</li>
-        </ol>
-        <ul class="lab-caps reveal">
-          <li>Backend engineering</li>
-          <li>Microservices</li>
-          <li>API development</li>
-          <li>Database architecture</li>
-          <li>Web and mobile applications</li>
-          <li>Cloud infrastructure</li>
-          <li>DevOps and CI/CD</li>
-          <li>AI integrations</li>
+    <section class="world" id="intelligence">
+      <div class="world-hud">
+        <p class="eyebrow">Intelligence dimension</p>
+        <h2>AI and automation, applied to real operating work.</h2>
+        <p>AZOOP uses practical AI integrations, document intelligence, and workflow automation where they reduce repeated work. The network on this page is a visual explanation. It is not a live AI service.</p>
+        <ul class="capability-list">
+          <li>Document intelligence</li>
+          <li>Workflow automation</li>
+          <li>System integrations</li>
         </ul>
-        <p class="lab-note">These are engineering disciplines AZOOP works in. This page does not simulate a live deployment.</p>
-
-        <article class="build-row reveal">
-          <div class="build-copy">
-            <p class="eyebrow">01</p>
-            <h3>Product Engineering</h3>
-            <p>End-to-end engineering of digital products from concept to production.</p>
-          </div>
-          <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320">
-              <rect width="520" height="320" fill="#eef3f8"/>
-              <rect x="28" y="28" width="464" height="264" rx="20" fill="#ffffff"/>
-              <rect x="28" y="28" width="118" height="264" rx="20" fill="#122033"/>
-              <rect x="90" y="28" width="56" height="264" fill="#122033"/>
-              <rect x="46" y="52" width="54" height="8" rx="4" fill="#9fd0ff"/>
-              <rect x="46" y="78" width="78" height="28" rx="8" fill="#0b6ec4"/>
-              <rect x="46" y="118" width="78" height="10" rx="5" fill="#3d5670"/>
-              <rect x="46" y="140" width="64" height="10" rx="5" fill="#3d5670"/>
-              <rect x="46" y="162" width="72" height="10" rx="5" fill="#3d5670"/>
-              <rect x="168" y="52" width="140" height="12" rx="6" fill="#122033"/>
-              <rect x="168" y="80" width="196" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="168" y="108" width="148" height="86" rx="12" fill="#eef3f8"/>
-              <rect x="328" y="108" width="140" height="86" rx="12" fill="#fff4e6"/>
-              <rect x="184" y="126" width="72" height="8" rx="4" fill="#0b6ec4"/>
-              <rect x="184" y="144" width="108" height="8" rx="4" fill="#8aa0b8"/>
-              <rect x="184" y="162" width="88" height="8" rx="4" fill="#8aa0b8"/>
-              <rect x="344" y="126" width="64" height="8" rx="4" fill="#f08a12"/>
-              <rect x="344" y="144" width="96" height="8" rx="4" fill="#c9a57a"/>
-              <rect x="168" y="214" width="70" height="48" rx="10" fill="#0b6ec4"/>
-              <rect x="250" y="214" width="70" height="48" rx="10" fill="#122033"/>
-              <rect x="332" y="214" width="70" height="48" rx="10" fill="#f08a12"/>
-              <rect x="414" y="214" width="54" height="48" rx="10" fill="#d7e6f5"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="build-row reveal">
-          <div class="build-copy">
-            <p class="eyebrow">02</p>
-            <h3>Custom Software Development</h3>
-            <p>Modern, maintainable and scalable software solutions.</p>
-          </div>
-          <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320">
-              <rect width="520" height="320" fill="#f7f1e8"/>
-              <rect x="28" y="28" width="300" height="264" rx="18" fill="#122033"/>
-              <rect x="28" y="28" width="300" height="36" rx="18" fill="#1b3148"/>
-              <rect x="28" y="46" width="300" height="18" fill="#1b3148"/>
-              <circle cx="50" cy="46" r="5" fill="#f08a12"/>
-              <circle cx="66" cy="46" r="5" fill="#9fd0ff"/>
-              <circle cx="82" cy="46" r="5" fill="#ffffff"/>
-              <text x="98" y="51" fill="#c9d5e4" font-size="12" font-family="Outfit, sans-serif">service.js</text>
-              <rect x="48" y="84" width="18" height="6" rx="3" fill="#5d6d82"/>
-              <rect x="74" y="84" width="92" height="6" rx="3" fill="#f08a12"/>
-              <rect x="174" y="84" width="70" height="6" rx="3" fill="#9fd0ff"/>
-              <rect x="48" y="104" width="18" height="6" rx="3" fill="#5d6d82"/>
-              <rect x="74" y="104" width="48" height="6" rx="3" fill="#ffffff"/>
-              <rect x="130" y="104" width="110" height="6" rx="3" fill="#4d6d8c"/>
-              <rect x="48" y="124" width="18" height="6" rx="3" fill="#5d6d82"/>
-              <rect x="74" y="124" width="156" height="6" rx="3" fill="#0b6ec4"/>
-              <rect x="48" y="144" width="18" height="6" rx="3" fill="#5d6d82"/>
-              <rect x="74" y="144" width="84" height="6" rx="3" fill="#ffd19a"/>
-              <rect x="166" y="144" width="64" height="6" rx="3" fill="#4d6d8c"/>
-              <rect x="48" y="164" width="18" height="6" rx="3" fill="#5d6d82"/>
-              <rect x="74" y="164" width="128" height="6" rx="3" fill="#9fd0ff"/>
-              <rect x="48" y="184" width="18" height="6" rx="3" fill="#5d6d82"/>
-              <rect x="74" y="184" width="70" height="6" rx="3" fill="#ffffff"/>
-              <rect x="152" y="184" width="96" height="6" rx="3" fill="#f08a12"/>
-              <rect x="48" y="220" width="248" height="48" rx="10" fill="#17314d"/>
-              <rect x="64" y="238" width="88" height="8" rx="4" fill="#9fd0ff"/>
-              <rect x="162" y="238" width="108" height="8" rx="4" fill="#4d6d8c"/>
-              <rect x="348" y="28" width="144" height="80" rx="16" fill="#ffffff"/>
-              <rect x="364" y="46" width="54" height="8" rx="4" fill="#0b6ec4"/>
-              <rect x="364" y="64" width="108" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="364" y="80" width="84" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="348" y="120" width="144" height="80" rx="16" fill="#ffffff"/>
-              <rect x="364" y="138" width="54" height="8" rx="4" fill="#f08a12"/>
-              <rect x="364" y="156" width="108" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="364" y="172" width="72" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="348" y="212" width="144" height="80" rx="16" fill="#122033"/>
-              <rect x="364" y="230" width="54" height="8" rx="4" fill="#9fd0ff"/>
-              <rect x="364" y="248" width="108" height="8" rx="4" fill="#3d5670"/>
-              <rect x="364" y="264" width="80" height="8" rx="4" fill="#3d5670"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="build-row reveal">
-          <div class="build-copy">
-            <p class="eyebrow">03</p>
-            <h3>Backend &amp; API Engineering</h3>
-            <p>Secure APIs, Java, Spring Boot, microservices and distributed systems.</p>
-          </div>
-          <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320">
-              <rect width="520" height="320" fill="#eef3f8"/>
-              <rect x="24" y="118" width="92" height="84" rx="16" fill="#ffffff"/>
-              <rect x="40" y="136" width="60" height="8" rx="4" fill="#0b6ec4"/>
-              <rect x="40" y="154" width="48" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="40" y="172" width="54" height="8" rx="4" fill="#c5d2e0"/>
-              <path d="M116 160 H156" stroke="#0b6ec4" stroke-width="3"/>
-              <rect x="156" y="108" width="120" height="104" rx="18" fill="#122033"/>
-              <rect x="174" y="128" width="84" height="8" rx="4" fill="#9fd0ff"/>
-              <rect x="174" y="148" width="68" height="8" rx="4" fill="#3d5670"/>
-              <rect x="174" y="168" width="76" height="8" rx="4" fill="#3d5670"/>
-              <rect x="174" y="188" width="52" height="8" rx="4" fill="#f08a12"/>
-              <path d="M276 140 H318 M276 180 H318" stroke="#0b6ec4" stroke-width="3"/>
-              <rect x="318" y="52" width="84" height="72" rx="14" fill="#ffffff"/>
-              <rect x="332" y="70" width="56" height="8" rx="4" fill="#0b6ec4"/>
-              <rect x="332" y="88" width="48" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="318" y="196" width="84" height="72" rx="14" fill="#ffffff"/>
-              <rect x="332" y="214" width="56" height="8" rx="4" fill="#f08a12"/>
-              <rect x="332" y="232" width="48" height="8" rx="4" fill="#c5d2e0"/>
-              <path d="M402 88 H430 V160 H446 M402 232 H430 V160" fill="none" stroke="#8aa0b8" stroke-width="3"/>
-              <ellipse cx="468" cy="128" rx="28" ry="12" fill="#0b6ec4"/>
-              <path d="M440 128 v52 c0 8 12.5 14 28 14 s28 -6 28 -14 v-52" fill="#084e8c"/>
-              <ellipse cx="468" cy="180" rx="28" ry="12" fill="#0b6ec4"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="build-row reveal">
-          <div class="build-copy">
-            <p class="eyebrow">04</p>
-            <h3>Cloud &amp; DevOps</h3>
-            <p>Cloud infrastructure, Docker, Kubernetes, automation and CI/CD.</p>
-          </div>
-          <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320">
-              <rect width="520" height="320" fill="#f7f1e8"/>
-              <rect x="28" y="28" width="464" height="72" rx="16" fill="#ffffff"/>
-              <rect x="48" y="52" width="72" height="28" rx="14" fill="#122033"/>
-              <rect x="148" y="52" width="72" height="28" rx="14" fill="#0b6ec4"/>
-              <rect x="248" y="52" width="72" height="28" rx="14" fill="#0b6ec4"/>
-              <rect x="348" y="52" width="72" height="28" rx="14" fill="#f08a12"/>
-              <path d="M120 66 H148 M220 66 H248 M320 66 H348" stroke="#8aa0b8" stroke-width="3"/>
-              <rect x="48" y="124" width="128" height="164" rx="18" fill="#122033"/>
-              <rect x="68" y="148" width="88" height="10" rx="5" fill="#9fd0ff"/>
-              <rect x="68" y="174" width="88" height="56" rx="10" fill="#17314d"/>
-              <rect x="68" y="244" width="56" height="10" rx="5" fill="#f08a12"/>
-              <rect x="196" y="124" width="128" height="164" rx="18" fill="#0b6ec4"/>
-              <rect x="216" y="148" width="88" height="10" rx="5" fill="#ffffff"/>
-              <rect x="216" y="174" width="88" height="56" rx="10" fill="#084e8c"/>
-              <rect x="216" y="244" width="64" height="10" rx="5" fill="#ffd19a"/>
-              <rect x="344" y="124" width="128" height="164" rx="18" fill="#ffffff"/>
-              <rect x="364" y="148" width="88" height="10" rx="5" fill="#0b6ec4"/>
-              <rect x="364" y="174" width="88" height="56" rx="10" fill="#eef3f8"/>
-              <rect x="364" y="244" width="48" height="10" rx="5" fill="#f08a12"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="build-row reveal">
-          <div class="build-copy">
-            <p class="eyebrow">05</p>
-            <h3>Web &amp; Mobile Applications</h3>
-            <p>Responsive web platforms and mobile experiences.</p>
-          </div>
-          <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320">
-              <rect width="520" height="320" fill="#eef3f8"/>
-              <rect x="28" y="36" width="300" height="248" rx="18" fill="#ffffff"/>
-              <rect x="28" y="36" width="300" height="36" rx="18" fill="#122033"/>
-              <rect x="28" y="54" width="300" height="18" fill="#122033"/>
-              <circle cx="50" cy="54" r="5" fill="#f08a12"/>
-              <circle cx="66" cy="54" r="5" fill="#9fd0ff"/>
-              <circle cx="82" cy="54" r="5" fill="#ffffff"/>
-              <rect x="104" y="48" width="150" height="12" rx="6" fill="#1b3148"/>
-              <rect x="48" y="90" width="72" height="172" rx="10" fill="#eef3f8"/>
-              <rect x="60" y="108" width="48" height="8" rx="4" fill="#0b6ec4"/>
-              <rect x="60" y="128" width="40" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="60" y="148" width="44" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="136" y="90" width="168" height="72" rx="12" fill="#122033"/>
-              <rect x="152" y="108" width="88" height="8" rx="4" fill="#9fd0ff"/>
-              <rect x="152" y="126" width="120" height="8" rx="4" fill="#3d5670"/>
-              <rect x="136" y="176" width="78" height="86" rx="12" fill="#fff4e6"/>
-              <rect x="226" y="176" width="78" height="86" rx="12" fill="#d7e6f5"/>
-              <rect x="360" y="48" width="112" height="224" rx="24" fill="#122033"/>
-              <rect x="374" y="72" width="84" height="14" rx="7" fill="#1b3148"/>
-              <rect x="378" y="104" width="76" height="52" rx="10" fill="#0b6ec4"/>
-              <rect x="378" y="168" width="76" height="10" rx="5" fill="#9fd0ff"/>
-              <rect x="378" y="188" width="58" height="10" rx="5" fill="#3d5670"/>
-              <rect x="378" y="220" width="76" height="28" rx="8" fill="#f08a12"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="build-row reveal">
-          <div class="build-copy">
-            <p class="eyebrow">06</p>
-            <h3>AI &amp; Intelligent Automation</h3>
-            <p>Practical AI integrations, document intelligence and workflow automation.</p>
-          </div>
-          <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320">
-              <rect width="520" height="320" fill="#f7f1e8"/>
-              <rect x="28" y="36" width="168" height="248" rx="16" fill="#ffffff"/>
-              <rect x="48" y="60" width="88" height="10" rx="5" fill="#122033"/>
-              <rect x="48" y="86" width="128" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="48" y="106" width="112" height="8" rx="4" fill="#fff1d8"/>
-              <rect x="48" y="126" width="128" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="48" y="146" width="96" height="8" rx="4" fill="#d7e6f5"/>
-              <rect x="48" y="166" width="128" height="8" rx="4" fill="#c5d2e0"/>
-              <rect x="48" y="198" width="72" height="56" rx="10" fill="#eef3f8"/>
-              <path d="M208 160 H248" stroke="#0b6ec4" stroke-width="4" stroke-linecap="round"/>
-              <path d="M236 148 L250 160 L236 172" fill="none" stroke="#0b6ec4" stroke-width="4" stroke-linecap="round"/>
-              <rect x="260" y="36" width="232" height="248" rx="18" fill="#122033"/>
-              <rect x="280" y="58" width="92" height="10" rx="5" fill="#9fd0ff"/>
-              <rect x="280" y="86" width="192" height="44" rx="10" fill="#17314d"/>
-              <rect x="296" y="100" width="72" height="8" rx="4" fill="#f08a12"/>
-              <rect x="296" y="116" width="120" height="6" rx="3" fill="#4d6d8c"/>
-              <rect x="280" y="144" width="192" height="44" rx="10" fill="#17314d"/>
-              <rect x="296" y="158" width="64" height="8" rx="4" fill="#9fd0ff"/>
-              <rect x="296" y="174" width="108" height="6" rx="3" fill="#4d6d8c"/>
-              <rect x="280" y="202" width="88" height="52" rx="10" fill="#0b6ec4"/>
-              <rect x="380" y="202" width="92" height="52" rx="10" fill="#f08a12"/>
-            </svg>
-          </div>
-        </article>
+        <a class="btn light" href="#partner">See automation services</a>
       </div>
     </section>
 
-    <section class="product" id="products">
-      <div class="wrap">
-        <div class="product-top reveal">
-          <img class="product-logo" src="assets/meditrail-master-logo.png" alt="MediTrail. Your Health Journey, Together." width="180" height="239" loading="lazy">
-          <div>
-            <p class="eyebrow">Product universe</p>
-            <h2>We don't just build for the future. We build it.</h2>
-            <p class="lead">MediTrail</p>
-            <p class="lead">Your Health Journey, Together.</p>
-            <p class="lead">An AI-enabled digital healthcare records platform designed to help people organize, understand and manage their healthcare information.</p>
-          </div>
-        </div>
-        <div class="shots reveal">
+    <section class="world product-world" id="products">
+      <div class="world-hud">
+        <img class="product-logo" src="assets/meditrail-master-logo.png" alt="MediTrail. Your Health Journey, Together." width="180" height="239" loading="lazy">
+        <p class="eyebrow">Product universe</p>
+        <h2>We don't just build for the future. We build it.</h2>
+        <p class="lead">MediTrail</p>
+        <p class="lead">Your Health Journey, Together.</p>
+        <p class="lead">An AI-enabled digital healthcare records platform designed to help people organize, understand and manage their healthcare information.</p>
+        <div class="shots">
           <figure>
             <img src="assets/meditrail-dashboard.webp" alt="MediTrail dashboard showing records, prescriptions, consultations and sharing requests" width="1600" height="900" loading="lazy">
             <figcaption>Product screenshot: MediTrail dashboard.</figcaption>
@@ -523,7 +199,7 @@
             <figcaption>Product screenshot: MediTrail sign-in.</figcaption>
           </figure>
         </div>
-        <div class="facts reveal">
+        <div class="facts">
           <div>
             <h3>Described on the public MediTrail site</h3>
             <ul>
@@ -544,55 +220,55 @@
           </div>
         </div>
         <p class="note">For the current product, visit MediTrail directly. Capabilities can change; the public MediTrail site is the source for what is available now.</p>
-        <a class="btn light" href="https://meditrail.life/" target="_blank" rel="noopener">Explore MediTrail →</a>
+        <a class="btn light" href="https://meditrail.life/" target="_blank" rel="noopener">Explore MediTrail</a>
       </div>
     </section>
 
-    <section class="partner" id="partner">
+    <section class="partner partner-world" id="partner">
       <div class="wrap">
-        <div class="section-intro reveal">
+        <div class="section-intro">
           <p class="eyebrow">Technology partner</p>
-          <h2>Your technology partner from concept to scale.</h2>
+          <h2>From ambitious ideas to engineered reality.</h2>
           <p>Services for founders, product teams, and technology leaders who need software designed, built, and kept running.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card reveal">
+          <article class="service-card">
             <h3>Custom Software Development</h3>
             <p>Business software shaped around the way your organisation actually works.</p>
             <ul><li>Requirements and workflows</li><li>Maintainable applications</li><li>Integration with existing systems</li></ul>
             <a href="#contact">Enquire about a project</a>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card">
             <h3>Backend and API Engineering</h3>
             <p>Secure services and APIs that other products and teams can rely on.</p>
             <ul><li>Java and Spring Boot</li><li>API design</li><li>Distributed services</li></ul>
             <a href="#contact">Enquire about a project</a>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card">
             <h3>Web Application Development</h3>
             <p>Web platforms that are clear to use and practical to operate.</p>
             <ul><li>Responsive interfaces</li><li>Application architecture</li><li>Production delivery</li></ul>
             <a href="#contact">Enquire about a project</a>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card">
             <h3>Mobile Application Development</h3>
             <p>Mobile experiences connected to the same product and data model as the wider system.</p>
             <ul><li>Mobile product flows</li><li>API-backed apps</li><li>Release support</li></ul>
             <a href="#contact">Enquire about a project</a>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card">
             <h3>Cloud Infrastructure and DevOps</h3>
             <p>Infrastructure and delivery practices that make releases repeatable.</p>
             <ul><li>Cloud environments</li><li>Docker and Kubernetes</li><li>CI/CD automation</li></ul>
             <a href="#contact">Enquire about a project</a>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card">
             <h3>AI and Workflow Automation</h3>
             <p>Automation and AI features applied to documents, decisions, and repeated work.</p>
             <ul><li>Document intelligence</li><li>Workflow automation</li><li>Practical integrations</li></ul>
             <a href="#contact">Enquire about a project</a>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card">
             <h3>Technical Consulting</h3>
             <p>Architecture and delivery advice before a build starts, or when a system needs a clearer path.</p>
             <ul><li>Architecture review</li><li>Delivery planning</li><li>Technical direction</li></ul>
@@ -604,62 +280,50 @@
 
     <section class="philosophy" id="about">
       <div class="wrap">
-        <div class="section-intro reveal">
+        <div class="section-intro">
           <p class="eyebrow">Engineering philosophy</p>
           <h2>How we decide what good engineering looks like.</h2>
         </div>
         <div class="philo-list">
-          <article class="philo-item reveal"><h3>Innovation with Purpose</h3><p>New technology is useful when it solves a real problem for the people who will live with it.</p></article>
-          <article class="philo-item reveal"><h3>Engineering Excellence</h3><p>We care about structure, clarity, and work that another engineer can continue.</p></article>
-          <article class="philo-item reveal"><h3>Security by Design</h3><p>Access, data handling, and trust are part of the design, not a later patch.</p></article>
-          <article class="philo-item reveal"><h3>Scalable Architecture</h3><p>Systems should be able to grow without being rebuilt from the first release.</p></article>
-          <article class="philo-item reveal"><h3>Continuous Evolution</h3><p>Launch is a stage in the journey. Products keep changing after they are in use.</p></article>
+          <article class="philo-item"><h3>Innovation with Purpose</h3><p>New technology is useful when it solves a real problem for the people who will live with it.</p></article>
+          <article class="philo-item"><h3>Engineering Excellence</h3><p>We care about structure, clarity, and work that another engineer can continue.</p></article>
+          <article class="philo-item"><h3>Security by Design</h3><p>Access, data handling, and trust are part of the design, not a later patch.</p></article>
+          <article class="philo-item"><h3>Scalable Architecture</h3><p>Systems should be able to grow without being rebuilt from the first release.</p></article>
+          <article class="philo-item"><h3>Continuous Evolution</h3><p>Launch is a stage in the journey. Products keep changing after they are in use.</p></article>
         </div>
       </div>
     </section>
 
     <section class="work" id="work">
       <div class="wrap">
-        <div class="section-intro reveal">
+        <div class="section-intro">
           <p class="eyebrow">How we work</p>
           <h2>Discover, Plan, Engineer, Validate, Deliver, Evolve.</h2>
           <p>A business can engage AZOOP to understand a problem, plan the work, engineer the system, check it, release it, and keep improving it.</p>
         </div>
-        <div class="work-path" aria-hidden="true">
-          <svg viewBox="0 0 1000 80">
-            <path d="M20 40 H980" stroke="#d5dde8" stroke-width="2"/>
-            <path d="M20 40 H980" stroke="#0b6ec4" stroke-width="2" stroke-dasharray="12 10"/>
-            <circle cx="20" cy="40" r="6" fill="#f08a12"/>
-            <circle cx="212" cy="40" r="6" fill="#0b6ec4"/>
-            <circle cx="404" cy="40" r="6" fill="#0b6ec4"/>
-            <circle cx="596" cy="40" r="6" fill="#0b6ec4"/>
-            <circle cx="788" cy="40" r="6" fill="#0b6ec4"/>
-            <circle cx="980" cy="40" r="6" fill="#f08a12"/>
-          </svg>
-        </div>
         <div class="work-steps work-steps-6">
-          <article class="reveal"><small>01</small><h3>Discover</h3><p>Understand the goal, users, and constraints.</p></article>
-          <article class="reveal"><small>02</small><h3>Plan</h3><p>Shape the product, architecture, and delivery path.</p></article>
-          <article class="reveal"><small>03</small><h3>Engineer</h3><p>Build iteratively and keep quality visible.</p></article>
-          <article class="reveal"><small>04</small><h3>Validate</h3><p>Check the work against the agreed behaviour before release.</p></article>
-          <article class="reveal"><small>05</small><h3>Deliver</h3><p>Release the work and support it in use.</p></article>
-          <article class="reveal"><small>06</small><h3>Evolve</h3><p>Improve the product as needs change.</p></article>
+          <article><small>01</small><h3>Discover</h3><p>Understand the goal, users, and constraints.</p></article>
+          <article><small>02</small><h3>Plan</h3><p>Shape the product, architecture, and delivery path.</p></article>
+          <article><small>03</small><h3>Engineer</h3><p>Build iteratively and keep quality visible.</p></article>
+          <article><small>04</small><h3>Validate</h3><p>Check the work against the agreed behaviour before release.</p></article>
+          <article><small>05</small><h3>Deliver</h3><p>Release the work and support it in use.</p></article>
+          <article><small>06</small><h3>Evolve</h3><p>Improve the product as needs change.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="vision" id="vision">
-      <div class="wrap reveal">
+    <section class="world vision" id="vision">
+      <div class="world-hud">
         <p class="eyebrow">The Future</p>
         <h2>The next innovation starts with an idea.</h2>
-        <p>Have an idea, a challenge or a product to build? Let's engineer what's next.</p>
-        <a class="btn light" href="#contact">Let's Build Something Together</a>
+        <p>Have a challenge, a product vision or an idea worth building? Let's engineer what's next.</p>
+        <a class="btn" href="#contact">Start a conversation</a>
       </div>
     </section>
 
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
-        <div class="reveal">
+        <div>
           <p class="eyebrow">Contact</p>
           <h2>Have an Idea? Let's Build Its Future.</h2>
           <p>Write to us about a product, a system, or an engineering problem. Submit opens your email app. This site does not store the form.</p>
@@ -671,7 +335,7 @@
             <div><a href="mailto:info@azoop.in">Open a blank email to AZOOP</a></div>
           </div>
         </div>
-        <form class="form reveal" id="contactForm">
+        <form class="form" id="contactForm">
           <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" required>
           <label for="email">Email</label>
@@ -716,11 +380,14 @@
     </div>
   </footer>
 
-  <canvas class="robot-canvas" id="robotCanvas" aria-hidden="true" hidden></canvas>
+  <p class="world-label" id="worldLabel">01 — Gateway</p>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">Reduce motion</button>
   <button class="to-top" id="toTop" type="button" hidden>Back to top</button>
+
   <script src="js/content.js"></script>
   <script src="js/site.js"></script>
-  <script src="js/experience.js" defer></script>
-  <script src="js/robot/journey.js" defer></script>
+  <script src="js/multiverse/config.js"></script>
+  <script src="js/multiverse/ui.js"></script>
+  <script src="js/multiverse/experience.js" defer></script>
 </body>
 </html>
