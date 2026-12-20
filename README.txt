@@ -7,6 +7,12 @@ Files:
 - css/site.css
 - js/content.js
 - js/site.js
+- js/robot/journey.js
+- js/robot/waypoints.js
+- js/robot/model.js
+- js/robot/animation.js
+- js/robot/scroll.js
+- js/vendor/three.min.js
 - assets/azoop-logo.webp
 - assets/azoop-banner.webp
 - assets/meditrail-master-logo.png
@@ -22,7 +28,8 @@ Open index.html in a modern browser, or serve this folder with a simple static f
 Keep css/, js/, and assets/ beside the HTML files. Paths are relative.
 
 Deploy:
-Upload the HTML files together with css/, js/, assets/, robots.txt, and sitemap.xml
+Upload the HTML files together with css/, js/, assets/, robots.txt, and sitemap.xml.
+The homepage lazy-loads a local Three.js file and a procedural 3D robot. Three.js is vendored under js/vendor and is MIT licensed.
 to the public root of azoop.in, or publish this folder on GitHub Pages, Cloudflare Pages,
 or another static host.
 No build step, package manager, or application server is required.
