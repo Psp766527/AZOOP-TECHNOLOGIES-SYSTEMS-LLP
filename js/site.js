@@ -1,92 +1,39 @@
 (function () {
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
 
-  function renderSectionHead(head) {
-    if (!head) return "";
-    return (
-      '<div class="section-head reveal">' +
-        '<div class="eyebrow">' + escapeHtml(head.eyebrow) + "</div>" +
-        "<h2>" + escapeHtml(head.title) + "</h2>" +
-        "<p>" + escapeHtml(head.text) + "</p>" +
-      "</div>"
-    );
-  }
-
-  function renderServiceCard(service) {
-    var items = service.items.map(function (item) {
-      return "<li>" + escapeHtml(item) + "</li>";
-    }).join("");
-    return (
-      '<article class="service reveal">' +
-        '<div class="ico">' + escapeHtml(service.icon) + "</div>" +
-        "<h3>" + escapeHtml(service.title) + "</h3>" +
-        "<p>" + escapeHtml(service.text) + "</p>" +
-        "<ul>" + items + "</ul>" +
-      "</article>"
-    );
-  }
-
-  function renderStep(step) {
-    return (
-      '<div class="step reveal">' +
-        "<small>" + escapeHtml(step.label) + "</small>" +
-        "<h3>" + escapeHtml(step.title) + "</h3>" +
-        "<p>" + escapeHtml(step.text) + "</p>" +
-      "</div>"
-    );
-  }
-
-  function renderAboutCard(card) {
-    return (
-      '<article class="why-card reveal">' +
-        "<h3>" + escapeHtml(card.title) + "</h3>" +
-        "<p>" + escapeHtml(card.text) + "</p>" +
-      "</article>"
-    );
-  }
-
-  function renderContactRow(row) {
-    var value = escapeHtml(row.text);
-    if (row.href) {
-      var extra = row.external ? ' target="_blank" rel="noopener"' : "";
-      value = '<a href="' + escapeHtml(row.href) + '"' + extra + ">" + value + "</a>";
-    }
-    return (
-      '<div class="detail">' +
-        "<small>" + escapeHtml(row.label) + "</small>" +
-        "<strong>" + value + "</strong>" +
-      "</div>"
-    );
-  }
-
-  function fill(selector, html) {
-    var node = document.querySelector(selector);
-    if (node) node.innerHTML = html;
-  }
-
-  var content = window.AZOOP_CONTENT || {};
-  var heads = content.sectionHeads || {};
-  document.querySelectorAll("[data-section-head]").forEach(function (node) {
-    node.outerHTML = renderSectionHead(heads[node.getAttribute("data-section-head")]);
-  });
-  fill("[data-services]", (content.services || []).map(renderServiceCard).join(""));
-  fill("[data-steps]", (content.steps || []).map(renderStep).join(""));
-  fill("[data-about]", (content.about || []).map(renderAboutCard).join(""));
-  fill("[data-contact]", (content.contact || []).map(renderContactRow).join(""));
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-
+  var header = document.querySelector(".site-header");
   var progress = document.getElementById("progress");
-  window.addEventListener("scroll", function () {
+  function onScroll() {
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
-  }, { passive: true });
+    if (progress) progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    drawJourney();
+    parallaxHero();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  var menu = document.getElementById("menu");
+  var links = document.getElementById("navLinks");
+  if (menu && links) {
+    menu.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    links.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        links.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        links.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -95,40 +42,99 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(function (el) {
-    observer.observe(el);
+  }, { threshold: 0.14 });
+  document.querySelectorAll(".reveal").forEach(function (node) {
+    if (reduceMotion) node.classList.add("visible");
+    else observer.observe(node);
   });
 
-  document.getElementById("menu").addEventListener("click", function () {
-    document.getElementById("navLinks").classList.toggle("open");
-  });
-  document.querySelectorAll("#navLinks a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      document.getElementById("navLinks").classList.remove("open");
+  var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
+  var stageObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) entry.target.classList.add("is-active");
     });
-  });
+  }, { threshold: 0.2 });
+  stages.forEach(function (stage) { stageObserver.observe(stage); });
 
-  var glow = document.getElementById("cursorGlow");
-  if (matchMedia("(pointer:fine)").matches) {
-    glow.style.display = "block";
-    window.addEventListener("pointermove", function (event) {
-      glow.style.left = event.clientX + "px";
-      glow.style.top = event.clientY + "px";
-    }, { passive: true });
+  function drawJourney() {
+    var path = document.getElementById("journeyDraw");
+    var section = document.getElementById("journey");
+    if (!path || !section) return;
+    var length = path.getTotalLength();
+    path.style.strokeDasharray = String(length);
+    if (reduceMotion) {
+      path.style.strokeDashoffset = "0";
+      return;
+    }
+    var rect = section.getBoundingClientRect();
+    var view = window.innerHeight;
+    var progressValue = 1 - (rect.bottom - view * 0.35) / (rect.height + view * 0.3);
+    progressValue = Math.max(0, Math.min(1, progressValue));
+    path.style.strokeDashoffset = String(length * (1 - progressValue));
   }
 
-  document.getElementById("contactForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-    var form = new FormData(this);
-    var subject = encodeURIComponent("Project enquiry from " + form.get("name"));
-    var body = encodeURIComponent(
-      "Name: " + form.get("name") +
-      "\nEmail: " + form.get("email") +
-      "\nCompany: " + (form.get("company") || "Not provided") +
-      "\nService: " + form.get("service") +
-      "\n\nProject details:\n" + form.get("message")
-    );
-    window.location.href = "mailto:info@azoop.in?subject=" + subject + "&body=" + body;
-  });
+  function parallaxHero() {
+    if (reduceMotion) return;
+    var art = document.querySelector(".hero-art");
+    if (!art) return;
+    art.style.transform = "translate3d(0," + window.scrollY * 0.12 + "px,0)";
+  }
+
+  var canvas = document.getElementById("heroCanvas");
+  if (canvas && !reduceMotion) {
+    var ctx = canvas.getContext("2d");
+    var particles = [];
+    function resize() {
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+    }
+    function seed() {
+      particles = Array.from({ length: 42 }, function () {
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.3,
+          v: Math.random() * 0.25 + 0.05
+        };
+      });
+    }
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(186, 220, 255, 0.55)";
+      particles.forEach(function (p) {
+        p.y -= p.v;
+        if (p.y < -4) p.y = canvas.height + 4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    resize();
+    seed();
+    tick();
+    window.addEventListener("resize", function () {
+      resize();
+      seed();
+    });
+  }
+
+  var form = document.getElementById("contactForm");
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
+      var subject = encodeURIComponent("Project enquiry from " + data.get("name"));
+      var body = encodeURIComponent(
+        "Name: " + data.get("name") +
+        "\nEmail: " + data.get("email") +
+        "\nCompany: " + (data.get("company") || "Not provided") +
+        "\nInterest: " + data.get("interest") +
+        "\n\nProject details:\n" + data.get("message")
+      );
+      window.location.href = "mailto:info@azoop.in?subject=" + subject + "&body=" + body;
+    });
+  }
+
+  onScroll();
 })();

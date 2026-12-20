@@ -1,25 +1,37 @@
-AZOOP TECHNOLOGIES SYSTEMS LLP — responsive static website
+AZOOP TECHNOLOGIES SYSTEMS LLP — static website
 
 Files:
-- index.html          page structure and unique section content
-- css/site.css        site styles
-- js/content.js       repeated section copy (services, steps, about, contact rows)
-- js/site.js          renders repeated sections and page behaviour
+- index.html
+- privacy.html
+- terms.html
+- css/site.css
+- js/content.js
+- js/site.js
 - assets/azoop-logo.webp
 - assets/azoop-banner.webp
 - assets/meditrail-master-logo.png
+- assets/meditrail-dashboard.webp
+- assets/meditrail-sign-in.webp
+- assets/favicon-32.png
+- assets/favicon-192.png
+- robots.txt
+- sitemap.xml
 
 Preview:
 Open index.html in a modern browser, or serve this folder with a simple static file server.
-Keep css/, js/, and assets/ beside index.html. Paths are relative.
+Keep css/, js/, and assets/ beside the HTML files. Paths are relative.
 
 Deploy:
-Upload index.html together with css/, js/, and the complete assets/ folder to the public root of azoop.in,
-or publish this folder using GitHub Pages, Netlify, Cloudflare Pages or another static host.
+Upload the HTML files together with css/, js/, assets/, robots.txt, and sitemap.xml
+to the public root of azoop.in, or publish this folder on GitHub Pages, Cloudflare Pages,
+or another static host.
 No build step, package manager, or application server is required.
+Do not change DNS, MediTrail API routing, or email configuration as part of publishing these files.
+
+Contact:
+The form opens the visitor's email app and addresses the message to info@azoop.in.
+This site does not store form submissions.
 
 Before publishing:
 - Confirm info@azoop.in is active and monitored.
-- Add official LLPIN, registered office address, phone number and legal links if required.
-- The contact form currently opens the visitor's email app (mailto); it does not store leads.
-- Review service and product descriptions for accuracy.
+- Add official registration details, office address, or phone number only if they should appear publicly.
