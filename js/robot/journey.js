@@ -85,7 +85,7 @@
       var ry = sample.y * window.innerHeight;
       if (rect.top < window.innerHeight && rx > rect.left - 30 && rx < rect.right + 20 && ry > rect.top - 120 && ry < rect.bottom + 20) return true;
     }
-    if (sample && sample.mode === "mobile" && sample.section === "products") return true;
+    if (sample && sample.mode === "mobile" && (sample.section === "products" || sample.section === "universe" || sample.section === "partner" || sample.section === "lab")) return true;
     return false;
   }
 

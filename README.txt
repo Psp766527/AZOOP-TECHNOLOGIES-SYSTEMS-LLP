@@ -7,6 +7,7 @@ Files:
 - css/site.css
 - js/content.js
 - js/site.js
+- js/experience.js
 - js/robot/journey.js
 - js/robot/waypoints.js
 - js/robot/model.js

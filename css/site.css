@@ -108,7 +108,8 @@ p { margin: 0; }
   font-weight: 560;
 }
 .nav-links a:hover,
-.nav-links a:focus-visible { color: var(--blue); }
+.nav-links a:focus-visible,
+.nav-links a.is-active { color: var(--blue); }
 .nav-cta,
 .btn {
   display: inline-flex;
@@ -183,10 +184,20 @@ p { margin: 0; }
 .hero-copy {
   position: relative;
   z-index: 2;
-  width: min(760px, calc(100% - 48px));
+  width: min(860px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 12vh 0 10vh;
+  padding: 10vh 0 10vh;
 }
+.hero h1 { font-size: clamp(36px, 5.6vw, 72px); }
+.scroll-invite {
+  display: inline-block;
+  margin-top: 28px;
+  color: #9fd0ff;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.anchor-alias { display: block; height: 0; }
 .hero .eyebrow { color: #9fd0ff; }
 .hero h1 { margin: 22px 0 20px; }
 .hero h1 em {
@@ -212,7 +223,99 @@ p { margin: 0; }
 
 .journey,
 .philosophy,
-.vision { position: relative; }
+.vision,
+.universe,
+.partner { position: relative; }
+.universe { padding: 110px 0; background: #f7f8fb; }
+.universe-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.universe-map {
+  display: grid;
+  gap: 12px;
+}
+.universe-node {
+  text-align: left;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+}
+.universe-node.is-active,
+.universe-node:hover,
+.universe-node:focus-visible {
+  border-color: #0b6ec4;
+  box-shadow: inset 3px 0 0 #f08a12;
+}
+.universe-detail {
+  background: #0b1728;
+  color: #f4f7fb;
+  border-radius: 28px;
+  padding: 28px;
+}
+.universe-detail .eyebrow { color: #9fd0ff; }
+.universe-detail h3 { margin: 12px 0; }
+.universe-detail p,
+.universe-detail li { color: #d5deea; }
+.universe-detail ul { margin: 16px 0 24px; padding-left: 18px; }
+.universe-detail .btn { background: white; color: var(--navy); }
+.lab-path,
+.lab-caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+}
+.lab-path li,
+.lab-caps li {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #f3f6fa;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.lab-path li { background: #122033; color: white; }
+.lab-note { color: #3d4c60; margin-bottom: 12px; }
+.partner { padding: 110px 0; background: white; }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.service-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #f7f8fb;
+}
+.service-card h3 { font-size: 24px; margin-bottom: 10px; }
+.service-card p,
+.service-card li { color: #3d4c60; }
+.service-card ul { margin: 12px 0 16px; padding-left: 18px; }
+.service-card a { color: var(--blue); font-weight: 650; }
+.work-steps-6 { grid-template-columns: repeat(3, 1fr); }
+.vision .btn { margin-top: 28px; }
+.to-top {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 45;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: white;
+  cursor: pointer;
+}
 .journey { padding: 110px 0; background: var(--paper); }
 .section-intro { max-width: 720px; margin-bottom: 48px; }
 .section-intro p { margin-top: 16px; color: #3d4c60; font-size: 18px; }
@@ -524,7 +627,7 @@ textarea { min-height: 120px; resize: vertical; }
   .menu { display: inline-flex; align-items: center; justify-content: center; }
   .journey-layout, .build-row, .build-row:nth-child(even),
   .product-top, .shots, .facts, .contact-grid, .footer-grid,
-  .philo-item, .work-steps {
+  .philo-item, .work-steps, .universe-layout, .service-grid, .work-steps-6 {
     grid-template-columns: 1fr;
   }
   .build-row:nth-child(even) .build-copy { order: 0; }
@@ -560,7 +663,7 @@ textarea { min-height: 120px; resize: vertical; }
   .brand img { width: 138px; height: 48px; }
   .hero-copy { padding-top: 8vh; }
   .hero p, .section-intro p, .build-copy p { font-size: 16px; }
-  .journey, .product, .philosophy, .work, .vision, .contact { padding: 72px 0; }
+  .journey, .product, .philosophy, .work, .vision, .contact, .universe, .partner { padding: 72px 0; }
   .form { padding: 20px; }
 }
 
