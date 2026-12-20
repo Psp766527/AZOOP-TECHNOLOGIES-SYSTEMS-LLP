@@ -7,10 +7,11 @@ window.AZOOP_MULTIVERSE = {
     { id: "product", title: "Product Engineering", position: [12.8, 1.6, -68] }
   ],
   cameras: {
-    home: { pos: [1.4, 2.15, 7.8], look: [0.2, 2.05, -6] },
+    home: { pos: [1.15, 2.05, 6.6], look: [0.1, 2.15, -6] },
+    homeStart: { pos: [1.8, 2.45, 12.4], look: [0.2, 2.2, -6] },
     universe: { pos: [4.6, 3.5, -52], look: [5.4, 2.1, -73] },
     journey: { pos: [4.2, 3.2, -60], look: [0, 1.8, -74] },
-    lab: { pos: [6.2, 3.2, -114], look: [-1.2, 1.5, -132] },
+    lab: { pos: [7.4, 3.0, -116], look: [0.2, 1.4, -132] },
     intelligence: { pos: [5.6, 2.7, -176], look: [4.2, 1.7, -190] },
     products: { pos: [5.4, 2.5, -231], look: [0.2, 1.8, -248] },
     partner: { pos: [0, 2.8, -286], look: [0, 1.6, -304] },
@@ -21,9 +22,10 @@ window.AZOOP_MULTIVERSE = {
   },
   order: ["home", "universe", "journey", "lab", "intelligence", "products", "partner", "about", "work", "vision", "contact"],
   robot: {
-    home: { pos: [2.5, 0, 3.6], yaw: -0.35, pose: "welcome" },
+    home: { pos: [3.3, 0, 1.4], yaw: -0.55, pose: "welcome" },
     universe: { pos: [8.4, 0, -62], yaw: -0.8, pose: "explore" },
     products: { pos: [4.6, 0, -242], yaw: -0.7, pose: "product" },
-    vision: { pos: [2.4, 0, -346], yaw: 0.15, pose: "future" }
+    vision: { pos: [2.4, 0, -346], yaw: 0.15, pose: "future" },
+    lab: { pos: [8.2, 0, -126], yaw: -1.05, pose: "engineer" }
   }
 };

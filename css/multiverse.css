@@ -90,6 +90,14 @@ body.world-bright .world li { color: #3d4c60; }
   align-items: center;
 }
 .gateway h1 { font-size: clamp(40px, 7vw, 84px); margin: 18px 0; }
+.gateway h1 .word {
+  display: inline-block;
+  animation: wordIn 0.7s ease both;
+}
+@keyframes wordIn {
+  from { transform: translateY(10px); opacity: 0.35; }
+  to { transform: none; opacity: 1; }
+}
 .gateway .lead { max-width: 560px; font-size: 18px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .scroll-invite {
@@ -149,6 +157,19 @@ body.world-bright .world li { color: #3d4c60; }
   font-size: 14px;
 }
 .lab-path li { background: #122033; color: #ffffff; }
+.lab-caps button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.lab-caps li.is-active,
+.lab-caps button.is-active,
+.lab-caps li:has(button.is-active) {
+  border-color: #f08a12;
+}
+.lab-explain { color: #e7eef7; margin: 0 0 10px; }
 .lab-note { color: #9fb0c5; font-size: 14px; }
 .capability-copy { display: grid; gap: 16px; margin-top: 28px; }
 .capability-copy article p { margin-top: 6px; }
@@ -171,6 +192,20 @@ body.webgl-on .fallback-visual { display: none; }
 .product-world .shots figcaption,
 .product-world .lead { color: #e7eef7; }
 .product-world .shots figure { background: rgba(7, 17, 31, 0.55); }
+body.world-care .world-hud {
+  background: rgba(247, 251, 255, 0.97);
+  color: #122033;
+}
+body.world-care .world h2,
+body.world-care .world h3,
+body.world-care .product-world .lead,
+body.world-care .product-world .facts li,
+body.world-care .product-world .note,
+body.world-care .product-world .shots figcaption { color: #24364c; }
+body.world-care .world .eyebrow { color: #0b6ec4; }
+body.world-care .product-world .shots figure { background: #ffffff; }
+body.world-care .site-header { background: rgba(247, 251, 255, 0.92); }
+body.world-care .nav-links a { color: #122033; }
 
 .partner-world,
 .work,
@@ -266,4 +301,5 @@ body.world-bright .nav-cta { background: var(--navy); color: white; }
 }
 @media (prefers-reduced-motion: reduce) {
   .world { min-height: auto; }
+  .gateway h1 .word { animation: none; }
 }

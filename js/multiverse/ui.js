@@ -9,7 +9,9 @@ window.AZOOPMultiverseUI = {
     var more = document.getElementById("universeMore");
     var worldLabel = document.getElementById("worldLabel");
     var motion = document.getElementById("motionToggle");
-    var state = { focus: null, paused: false };
+    var labExplain = document.getElementById("labExplain");
+    var componentButtons = Array.prototype.slice.call(document.querySelectorAll("[data-component]"));
+    var state = { focus: null, component: "spring", paused: false };
 
     var labels = {
       home: "01 — Gateway",
@@ -46,6 +48,34 @@ window.AZOOPMultiverseUI = {
       }
       if (more) more.setAttribute("href", id === "health" ? "#products" : (id === "ai" ? "#intelligence" : "#lab"));
       document.dispatchEvent(new CustomEvent("azoop:destination", { detail: { id: id } }));
+    }
+
+    function showComponent(id) {
+      var item = (content.engineering || {})[id];
+      if (!item) return;
+      state.component = id;
+      componentButtons.forEach(function (button) {
+        button.classList.toggle("is-active", button.getAttribute("data-component") === id);
+      });
+      if (labExplain) labExplain.textContent = item.title + ": " + item.text;
+      document.dispatchEvent(new CustomEvent("azoop:component", { detail: { id: id } }));
+    }
+
+    componentButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        showComponent(button.getAttribute("data-component"));
+      });
+      button.addEventListener("mouseenter", function () {
+        document.dispatchEvent(new CustomEvent("azoop:component-hover", { detail: { id: button.getAttribute("data-component") } }));
+      });
+    });
+
+    var hero = document.getElementById("heroTitle");
+    if (hero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var words = hero.textContent.trim().split(/\s+/);
+      hero.innerHTML = words.map(function (word, index) {
+        return '<span class="word" style="animation-delay:' + (index * 70) + 'ms">' + word + "</span>";
+      }).join(" ");
     }
 
     nodes.forEach(function (node) {
@@ -109,11 +139,14 @@ window.AZOOPMultiverseUI = {
     updateNav();
     updateTop();
     showDestination("software");
+    showComponent("spring");
 
     return {
       getFocus: function () { return state.focus; },
+      getComponent: function () { return state.component; },
       isPaused: function () { return state.paused; },
-      showDestination: showDestination
+      showDestination: showDestination,
+      showComponent: showComponent
     };
   }
 };

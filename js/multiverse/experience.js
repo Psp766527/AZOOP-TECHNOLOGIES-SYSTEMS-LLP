@@ -21,7 +21,10 @@
   var formed = reduceMotion ? 1 : 0;
   var introStart = 0;
   var mouse = { x: 0, y: 0 };
-  var current = { pos: [0, 2.35, 18], look: [0, 2.05, -4] };
+  var current = { pos: [1.8, 2.45, 12.4], look: [0.2, 2.2, -6] };
+  var robotNow = { x: 2.5, y: 0, z: 3.6, yaw: -0.35 };
+  var hoverComponent = null;
+  var lights = [];
   var raycaster = null;
   var pointer = null;
 
@@ -67,6 +70,7 @@
     var map = window.AZOOP_MULTIVERSE.robot;
     if (section === "home") return map.home;
     if (section === "universe" || section === "journey") return map.universe;
+    if (section === "lab") return map.lab;
     if (section === "products") return map.products;
     if (section === "vision") return map.vision;
     return null;
@@ -85,16 +89,36 @@
     if (!visible || document.hidden) return;
 
     var motionOff = reduceMotion || paused || ui.isPaused();
+    var intro = 1;
     if (!motionOff && introStart) {
+      intro = Math.min(1, (time - introStart) / 2200);
       formed = Math.min(1, (time - introStart) / 1800);
       worlds.setParticleForm(formed);
+      worlds.setPortalScale(formed);
+    } else {
+      worlds.setPortalScale(1);
     }
+    lights.forEach(function (light) {
+      light.intensity = light.userData.base * (0.35 + intro * 0.65);
+    });
 
     var sample = choreography.sample(ui.getFocus());
-    var follow = motionOff ? 1 : 0.12;
+    if (sample.section === "home" && !motionOff) {
+      var start = window.AZOOP_MULTIVERSE.cameras.homeStart;
+      sample.pos = [
+        start.pos[0] + (sample.pos[0] - start.pos[0]) * intro,
+        start.pos[1] + (sample.pos[1] - start.pos[1]) * intro,
+        start.pos[2] + (sample.pos[2] - start.pos[2]) * intro
+      ];
+    }
+    var follow = motionOff ? 1 : 0.08;
+    if (camera.fov !== sample.fov) {
+      camera.fov = lerp(camera.fov, sample.fov, motionOff ? 1 : 0.06);
+      camera.updateProjectionMatrix();
+    }
     current.pos = [
-      lerp(current.pos[0], sample.pos[0] + (motionOff ? 0 : mouse.x * 0.35), follow),
-      lerp(current.pos[1], sample.pos[1] + (motionOff ? 0 : mouse.y * 0.18), follow),
+      lerp(current.pos[0], sample.pos[0] + (motionOff ? 0 : mouse.x * 0.42), follow),
+      lerp(current.pos[1], sample.pos[1] + (motionOff ? 0 : mouse.y * 0.2), follow),
       lerp(current.pos[2], sample.pos[2], follow)
     ];
     current.look = [
@@ -106,12 +130,16 @@
     camera.lookAt(current.look[0], current.look[1], current.look[2]);
 
     var bright = sample.section === "partner" || sample.section === "about" || sample.section === "work" || sample.section === "vision" || sample.section === "contact";
-    scene.fog.color.set(bright ? 0xe8eef4 : 0x07111f);
-    scene.background.set(bright ? 0xe8eef4 : 0x07111f);
+    var care = sample.section === "products";
+    scene.fog.color.set(care ? 0xd7e6f2 : (bright ? 0xe8eef4 : 0x07111f));
+    scene.background.set(care ? 0xd7e6f2 : (bright ? 0xe8eef4 : 0x07111f));
+    scene.fog.density = care ? 0.01 : (mode() === "mobile" ? 0.018 : 0.011);
     document.body.classList.toggle("world-bright", bright);
+    document.body.classList.toggle("world-care", care);
     document.body.setAttribute("data-world", sample.section);
 
     worlds.highlight(hover || (sample.section === "universe" ? ui.getFocus() : null));
+    worlds.highlightComponent(hoverComponent || ui.getComponent());
     worlds.update(time, motionOff);
 
     if (robot) {
@@ -119,10 +147,15 @@
       var hide = hideRobot(sample.section);
       robot.visible = !hide && !!placement;
       if (placement && robot.visible) {
-        robot.position.set(placement.pos[0], placement.pos[1], placement.pos[2]);
-        robot.rotation.y = placement.yaw + (motionOff || mode() !== "desktop" ? 0 : mouse.x * 0.2);
+        var step = motionOff ? 1 : 0.06;
+        robotNow.x = lerp(robotNow.x, placement.pos[0], step);
+        robotNow.z = lerp(robotNow.z, placement.pos[2], step);
+        robotNow.yaw = lerp(robotNow.yaw, placement.yaw, step);
+        robot.position.set(robotNow.x, placement.pos[1], robotNow.z);
+        robot.rotation.y = robotNow.yaw + (motionOff || mode() !== "desktop" ? 0 : mouse.x * 0.2);
+        var travel = Math.abs(placement.pos[2] - robotNow.z) + Math.abs(placement.pos[0] - robotNow.x);
         animation.setPose(placement.pose);
-        animation.setWalk(motionOff ? 0 : 0.12);
+        animation.setWalk(motionOff ? 0 : Math.min(0.7, 0.12 + travel * 0.08));
         animation.setLook(motionOff ? 0 : mouse.x * 0.25, motionOff ? 0 : mouse.y * 0.12);
         animation.update(time, motionOff);
       }
@@ -141,7 +174,9 @@
     var hits = raycaster.intersectObjects(worlds.destinations, true);
     var id = hits.length ? hits[0].object.userData.dest : null;
     hover = id || null;
-    canvas.style.cursor = id ? "pointer" : "default";
+    var componentHits = raycaster.intersectObjects(worlds.components || [], true);
+    hoverComponent = componentHits.length ? componentHits[0].object.userData.component : null;
+    canvas.style.cursor = id || hoverComponent ? "pointer" : "default";
   }
 
   function onClick(event) {
@@ -152,6 +187,11 @@
     var hits = raycaster.intersectObjects(worlds.destinations, true);
     if (hits.length && hits[0].object.userData.dest) {
       ui.showDestination(hits[0].object.userData.dest);
+      return;
+    }
+    var componentHits = raycaster.intersectObjects(worlds.components || [], true);
+    if (componentHits.length && componentHits[0].object.userData.component) {
+      ui.showComponent(componentHits[0].object.userData.component);
     }
   }
 
@@ -194,18 +234,24 @@
     scene.background = new THREE.Color(0x07111f);
     scene.fog = new THREE.FogExp2(0x07111f, mobile ? 0.018 : 0.012);
     camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 220);
-    camera.position.set(0, 2.35, 18);
+    camera.position.set(1.8, 2.45, 12.4);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x1b3148, 1.15));
+    var hemi = new THREE.HemisphereLight(0xffffff, 0x1b3148, 1.15);
+    hemi.userData.base = 1.15;
+    scene.add(hemi);
     var key = new THREE.DirectionalLight(0xffffff, 1.35);
     key.position.set(4, 8, 6);
+    key.userData.base = 1.35;
     scene.add(key);
-    var blueLight = new THREE.PointLight(0x0b6ec4, 18, 40);
+    var blueLight = new THREE.PointLight(0x0b6ec4, 22, 46);
     blueLight.position.set(-4, 4, -4);
+    blueLight.userData.base = 22;
     scene.add(blueLight);
-    var orangeLight = new THREE.PointLight(0xf08a12, 10, 32);
-    orangeLight.position.set(5, 3, -8);
+    var orangeLight = new THREE.PointLight(0xf08a12, 16, 36);
+    orangeLight.position.set(3.2, 2.6, -5.2);
+    orangeLight.userData.base = 16;
     scene.add(orangeLight);
+    lights = [hemi, key, blueLight, orangeLight];
 
     worlds = window.AZOOPMultiverseWorlds.create(THREE, {
       mobile: mobile,
@@ -219,7 +265,7 @@
 
     if (window.AZOOPRobotModel) {
       robot = window.AZOOPRobotModel.create(THREE, { shadows: false });
-      robot.scale.setScalar(mobile ? 0.7 : 0.92);
+      robot.scale.setScalar(mobile ? 0.62 : 0.78);
       scene.add(robot);
       animation = window.AZOOPRobotAnimation.create(robot);
     }

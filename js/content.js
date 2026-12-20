@@ -41,5 +41,39 @@ window.AZOOP_CONTENT = {
       text: "Take a digital product from concept through architecture, build, and release.",
       capabilities: ["Product definition", "Architecture", "Production delivery"]
     }
+  },
+  engineering: {
+    spring: {
+      title: "Java and Spring Boot",
+      text: "Backend services structured around clear domain boundaries, configuration, and APIs that other systems can call."
+    },
+    microservices: {
+      title: "Microservices",
+      text: "Separately deployable services that communicate through defined contracts rather than a single shared codebase."
+    },
+    api: {
+      title: "APIs",
+      text: "Request and response boundaries between applications, services, and the data they are allowed to use."
+    },
+    database: {
+      title: "Databases",
+      text: "Structured storage for application state, with schemas designed for the queries the product actually needs."
+    },
+    cloud: {
+      title: "Cloud infrastructure",
+      text: "Environments, networking, and runtime capacity prepared so software can be released and operated."
+    },
+    containers: {
+      title: "Docker and Kubernetes",
+      text: "Packaged services and orchestration used to run the same build consistently across environments."
+    },
+    cicd: {
+      title: "CI/CD",
+      text: "Automated build, test, and release steps that make delivery repeatable. This page does not run a live pipeline."
+    },
+    apps: {
+      title: "Web and mobile applications",
+      text: "Interfaces that use the same APIs and product rules as the rest of the system."
+    }
   }
 };
