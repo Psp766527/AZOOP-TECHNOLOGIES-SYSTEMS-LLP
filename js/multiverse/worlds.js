@@ -30,104 +30,270 @@ window.AZOOPMultiverseWorlds = {
       return item;
     }
 
-    var blue = mat(0x0b6ec4, { emissive: 0x0b6ec4, emissiveIntensity: 0.42, metalness: 0.5 });
-    var orange = mat(0xf08a12, { emissive: 0xf08a12, emissiveIntensity: 0.38 });
-    var white = mat(0xf4f7fb, { metalness: 0.42, roughness: 0.28 });
-    var silver = mat(0xc5d0dc, { metalness: 0.62, roughness: 0.3 });
-    var dark = mat(0x122033, { metalness: 0.2, roughness: 0.55 });
-    var glass = mat(0x9fd0ff, { transparent: true, opacity: 0.28, metalness: 0.1, roughness: 0.15 });
-    var glow = track(new THREE.MeshBasicMaterial({ color: 0xf08a12, transparent: true, opacity: 0.22, depthWrite: false }));
+    var blue = mat(0x1a4f86, { metalness: 0.72, roughness: 0.32 });
+    var orange = mat(0xc46d12, { metalness: 0.55, roughness: 0.38 });
+    var white = mat(0xd5dde6, { metalness: 0.78, roughness: 0.28 });
+    var silver = track(new THREE.MeshPhysicalMaterial({
+      color: 0xb7c1cb,
+      metalness: 0.94,
+      roughness: 0.31,
+      envMapIntensity: 1.15
+    }));
+    var dark = mat(0x171e27, { metalness: 0.78, roughness: 0.36 });
+    var bronze = track(new THREE.MeshPhysicalMaterial({
+      color: 0x6d5a48,
+      metalness: 0.88,
+      roughness: 0.34,
+      envMapIntensity: 0.9
+    }));
+    var glass = track(new THREE.MeshPhysicalMaterial({
+      color: 0x6f879c,
+      metalness: 0.08,
+      roughness: 0.06,
+      transmission: opts.mobile ? 0 : 0.78,
+      thickness: 0.55,
+      transparent: true,
+      opacity: opts.mobile ? 0.28 : 0.42,
+      envMapIntensity: 1.2
+    }));
+    var smoked = track(new THREE.MeshPhysicalMaterial({
+      color: 0x15202a,
+      metalness: 0.18,
+      roughness: 0.08,
+      transparent: true,
+      opacity: 0.28,
+      envMapIntensity: 1.15
+    }));
+    var floorMat = track(new THREE.MeshPhysicalMaterial({
+      color: 0x2c353f,
+      metalness: 0.86,
+      roughness: 0.28,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.22,
+      envMapIntensity: 1.15
+    }));
+    var wallMat = track(new THREE.MeshStandardMaterial({
+      color: 0x313b45,
+      metalness: 0.14,
+      roughness: 0.7
+    }));
+    var pierMat = track(new THREE.MeshStandardMaterial({
+      color: 0x3a4550,
+      metalness: 0.28,
+      roughness: 0.48
+    }));
+    var stripBlue = track(new THREE.MeshStandardMaterial({
+      color: 0x16324c,
+      emissive: 0x2a6ea8,
+      emissiveIntensity: 0.55,
+      roughness: 0.42
+    }));
+    var stripWarm = track(new THREE.MeshStandardMaterial({
+      color: 0x3a2a1c,
+      emissive: 0xb56a22,
+      emissiveIntensity: 0.42,
+      roughness: 0.48
+    }));
 
-    var floor = mesh(new THREE.CircleGeometry(42, 56), mat(0x0b1728, { metalness: 0.18, roughness: 0.72 }), 0, 0, -40);
+    function solid(geo, material, x, y, z, cast) {
+      var item = mesh(geo, material, x, y, z);
+      item.castShadow = !!cast && !opts.mobile;
+      item.receiveShadow = !opts.mobile;
+      return item;
+    }
+
+    function column(x, z) {
+      var group = new THREE.Group();
+      group.add(solid(new THREE.BoxGeometry(1.18, 0.18, 1.18), pierMat, 0, 0.09, 0, true));
+      var shaft = solid(new THREE.CylinderGeometry(0.34, 0.4, 6.55, opts.mobile ? 12 : 24), silver, 0, 3.42, 0, true);
+      group.add(shaft);
+      group.add(solid(new THREE.BoxGeometry(1.05, 0.16, 1.05), pierMat, 0, 6.78, 0, true));
+      group.position.set(x, 0, z);
+      root.add(group);
+    }
+
+    var floor = solid(new THREE.PlaneGeometry(70, 160), floorMat, 1.4, 0, -48, false);
     floor.rotation.x = -Math.PI / 2;
     root.add(floor);
+    root.add(solid(new THREE.BoxGeometry(8.4, 0.03, 28), track(new THREE.MeshPhysicalMaterial({
+      color: 0x313b46,
+      metalness: 0.7,
+      roughness: 0.28,
+      clearcoat: 0.4,
+      envMapIntensity: 0.9
+    })), 4.8, 0.016, -8.5, false));
 
-    var grid = new THREE.GridHelper(84, 42, 0x1d4f86, 0x16324f);
-    grid.position.set(0, 0.02, -40);
-    root.add(grid);
-
-    var starCount = opts.mobile ? 180 : 420;
-    var starGeo = track(new THREE.BufferGeometry());
-    var starPos = new Float32Array(starCount * 3);
-    for (var s = 0; s < starCount; s++) {
-      starPos[s * 3] = (Math.random() - 0.5) * 80;
-      starPos[s * 3 + 1] = Math.random() * 28;
-      starPos[s * 3 + 2] = 12 - Math.random() * 90;
-    }
-    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-    var stars = new THREE.Points(starGeo, track(new THREE.PointsMaterial({ color: 0x9fd0ff, size: 0.08, transparent: true, opacity: 0.7 })));
-    root.add(stars);
-
-    [[-10, 8, -18, 0x0b6ec4], [12, 6, -22, 0xf08a12], [-6, 10, -48, 0x7ec8ff]].forEach(function (light) {
-      var orb = mesh(new THREE.SphereGeometry(0.18, 10, 10), mat(light[3], { emissive: light[3], emissiveIntensity: 1.2 }), light[0], light[1], light[2]);
-      root.add(orb);
+    root.add(solid(new THREE.BoxGeometry(22, 0.42, 52), wallMat, 2.2, 7.35, -14, false));
+    root.add(solid(new THREE.BoxGeometry(0.55, 7.3, 52), wallMat, -6.6, 3.65, -14, true));
+    root.add(solid(new THREE.BoxGeometry(0.7, 7.3, 52), wallMat, 11.4, 3.65, -14, true));
+    [-2, -10, -18, -26].forEach(function (z) {
+      root.add(solid(new THREE.BoxGeometry(17.4, 0.28, 0.42), pierMat, 2.3, 7.02, z, false));
     });
 
+    [2.8, -3.2, -9.4, -16.2, -23.4].forEach(function (z) {
+      column(4.55, z);
+      column(9.55, z);
+    });
+
+    root.add(solid(new THREE.BoxGeometry(6.8, 0.06, 0.38), stripBlue, 5.4, 6.98, 0.6, false));
+    root.add(solid(new THREE.BoxGeometry(5.4, 0.06, 0.34), stripWarm, 6.4, 6.98, -9.2, false));
+    root.add(solid(new THREE.BoxGeometry(0.05, 3.8, 6.4), glass, 10.95, 2.35, -3.4, false));
+    root.add(solid(new THREE.BoxGeometry(0.05, 3.2, 4.8), smoked, 10.9, 2.2, -12.6, false));
+
+    root.add(solid(new THREE.BoxGeometry(4.8, 6.6, 0.7), pierMat, 6.55, 3.3, -11.55, true));
     var portal = new THREE.Group();
-    portal.position.set(0, 2.35, -6);
-    var rings = [
-      mesh(new THREE.TorusGeometry(4.35, 0.08, 12, 96), blue, 0, 0, 0),
-      mesh(new THREE.TorusGeometry(3.7, 0.16, 16, 96), orange, 0, 0, 0.04),
-      mesh(new THREE.TorusGeometry(3.05, 0.07, 12, 80), blue, 0, 0, 0.08),
-      mesh(new THREE.TorusGeometry(2.35, 0.045, 10, 72), orange, 0, 0, 0.12)
-    ];
-    rings.forEach(function (item) { portal.add(item); });
-    var core = mesh(new THREE.CircleGeometry(1.55, 40), glow, 0, 0, -0.02);
-    portal.add(core);
+    portal.position.set(6.55, 2.48, -11.12);
+    portal.add(solid(new THREE.BoxGeometry(0.22, 5.15, 0.42), dark, -1.72, 0, 0.12, true));
+    portal.add(solid(new THREE.BoxGeometry(0.22, 5.15, 0.42), dark, 1.72, 0, 0.12, true));
+    portal.add(solid(new THREE.BoxGeometry(3.66, 0.2, 0.42), dark, 0, 2.48, 0.12, true));
+    portal.add(solid(new THREE.BoxGeometry(3.66, 0.16, 0.42), dark, 0, -2.46, 0.12, true));
+    portal.add(solid(new THREE.BoxGeometry(0.08, 4.85, 0.12), silver, -1.48, 0, 0.28, false));
+    portal.add(solid(new THREE.BoxGeometry(0.08, 4.85, 0.12), silver, 1.48, 0, 0.28, false));
+    portal.add(solid(new THREE.BoxGeometry(3.04, 0.08, 0.12), bronze, 0, 2.28, 0.28, false));
+    portal.add(solid(new THREE.BoxGeometry(3.04, 0.06, 0.12), bronze, 0, -2.26, 0.28, false));
+
+    var gateUniforms = { uTime: { value: 0 }, uOpen: { value: opts.reduceMotion ? 1 : 0.58 } };
+    var gateMat = track(new THREE.ShaderMaterial({
+      uniforms: gateUniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: [
+        "precision highp float;",
+        "varying vec2 vUv;",
+        "uniform float uTime;",
+        "uniform float uOpen;",
+        "float sdBox(vec2 p, vec2 b){ vec2 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }",
+        "void main(){",
+        "  vec2 p = vUv - 0.5;",
+        "  float wave = sin(p.y * 7.0 + uTime * 0.22) * 0.012 + cos(p.x * 5.4 - uTime * 0.16) * 0.01;",
+        "  vec2 warped = p + vec2(wave, wave * 0.6);",
+        "  float box = sdBox(warped, vec2(0.43, 0.46));",
+        "  float field = 1.0 - smoothstep(-0.015, 0.05, box);",
+        "  float depth = 0.5 + 0.5 * sin((warped.x * 2.4 + warped.y * 1.6) + uTime * 0.12);",
+        "  float trail = smoothstep(0.78, 0.98, sin(warped.y * 9.0 - uTime * 0.28) * 0.5 + 0.5);",
+        "  vec3 cool = vec3(0.12, 0.26, 0.40);",
+        "  vec3 warm = vec3(0.46, 0.24, 0.10);",
+        "  vec3 color = mix(cool, warm, smoothstep(-0.28, 0.34, warped.y));",
+        "  color += vec3(0.16, 0.28, 0.40) * trail * 0.18;",
+        "  color *= 0.72 + depth * 0.22;",
+        "  float rim = smoothstep(0.07, 0.0, abs(box));",
+        "  color += mix(vec3(0.20, 0.36, 0.50), vec3(0.56, 0.32, 0.12), smoothstep(-0.2, 0.25, warped.y)) * rim * 0.32;",
+        "  float alpha = field * (0.88 + uOpen * 0.1);",
+        "  gl_FragColor = vec4(color, alpha);",
+        "  #include <tonemapping_fragment>",
+        "  #include <colorspace_fragment>",
+        "}"
+      ].join("\n")
+    }));
+    portal.add(mesh(new THREE.PlaneGeometry(3.08, 4.58), dark, 0, 0, -0.18));
+    portal.add(mesh(new THREE.PlaneGeometry(2.95, 4.45), gateMat, 0, 0, -0.04));
     root.add(portal);
-    animated.push(function (t) {
-      rings[0].rotation.z = t * 0.08;
-      rings[1].rotation.z = -t * 0.12;
-      rings[2].rotation.z = t * 0.16;
-      rings[3].rotation.z = -t * 0.2;
-      core.material.opacity = 0.12 + Math.sin(t * 1.4) * 0.04;
+
+    var shaftUniforms = { uTime: { value: 0 }, uColor: { value: new THREE.Color(0x8eb6d4) } };
+    var shaftMat = track(new THREE.ShaderMaterial({
+      uniforms: shaftUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: [
+        "varying vec2 vUv;",
+        "uniform float uTime;",
+        "uniform vec3 uColor;",
+        "void main(){",
+        "  float edge = smoothstep(0.0, 0.28, vUv.x) * smoothstep(1.0, 0.72, vUv.x);",
+        "  float fall = pow(1.0 - vUv.y, 1.35);",
+        "  float drift = 0.86 + 0.14 * sin(vUv.y * 9.0 + uTime * 0.18);",
+        "  gl_FragColor = vec4(uColor, edge * fall * 0.11 * drift);",
+        "  #include <tonemapping_fragment>",
+        "  #include <colorspace_fragment>",
+        "}"
+      ].join("\n")
+    }));
+    var warmShaft = track(shaftMat.clone());
+    warmShaft.uniforms.uColor.value = new THREE.Color(0xd7a066);
+    var shaftA = mesh(new THREE.PlaneGeometry(2.4, 6.4), shaftMat, 5.1, 3.5, 0.4);
+    shaftA.rotation.y = 0.18;
+    root.add(shaftA);
+    var shaftB = mesh(new THREE.PlaneGeometry(2.1, 6.2), warmShaft, 6.5, 3.45, -8.8);
+    shaftB.rotation.y = -0.12;
+    root.add(shaftB);
+
+    [-46, -108, -168, -220].forEach(function (z) {
+      var frame = new THREE.Group();
+      frame.position.set(2.2, 2.4, z);
+      frame.add(solid(new THREE.BoxGeometry(0.16, 4.2, 0.16), silver, -1.5, 0, 0, false));
+      frame.add(solid(new THREE.BoxGeometry(0.16, 4.2, 0.16), silver, 1.5, 0, 0, false));
+      frame.add(solid(new THREE.BoxGeometry(3.16, 0.12, 0.16), silver, 0, 2.05, 0, false));
+      root.add(frame);
     });
 
-    [-42, -102, -160, -214].forEach(function (z, index) {
-      var gate = new THREE.Group();
-      gate.position.set(index % 2 ? 1.4 : -1.2, 2.2, z);
-      gate.add(mesh(new THREE.TorusGeometry(3.1, 0.06, 10, 64), index % 2 ? orange : blue, 0, 0, 0));
-      gate.add(mesh(new THREE.TorusGeometry(2.55, 0.03, 8, 48), white, 0, 0, 0));
-      root.add(gate);
-      animated.push(function (t) { gate.rotation.z = Math.sin(t * 0.3 + index) * 0.08; });
-    });
-
-    var particleCount = opts.mobile ? 220 : (opts.tablet ? 480 : 860);
-    var particleGeo = track(new THREE.SphereGeometry(0.05, 6, 6));
-    var particleMat = mat(0x9fd0ff, { emissive: 0x7ec8ff, emissiveIntensity: 0.85, roughness: 0.4 });
-    var particles = new THREE.InstancedMesh(particleGeo, particleMat, particleCount);
-    var dummy = new THREE.Object3D();
-    var seeds = [];
+    var particleCount = opts.mobile ? 48 : (opts.tablet ? 72 : 96);
+    var particleGeo = track(new THREE.BufferGeometry());
+    var positions = new Float32Array(particleCount * 3);
+    var sizes = new Float32Array(particleCount);
+    var alphas = new Float32Array(particleCount);
+    var drift = [];
     for (var i = 0; i < particleCount; i++) {
-      var angle = (i / particleCount) * Math.PI * 2;
-      var radius = 2.2 + (i % 19) * 0.09;
-      seeds.push({
-        scatter: [(Math.random() - 0.5) * 24, Math.random() * 11, 10 - Math.random() * 20],
-        form: [Math.cos(angle) * radius, 2.35 + Math.sin(angle) * radius, -6 + Math.sin(i) * 0.18]
+      positions[i * 3] = 0.4 + Math.random() * 10.5;
+      positions[i * 3 + 1] = 0.35 + Math.random() * 6.1;
+      positions[i * 3 + 2] = 5.5 - Math.random() * 24;
+      sizes[i] = 0.7 + Math.random() * 1.4;
+      alphas[i] = 0.08 + Math.random() * 0.22;
+      drift.push({
+        x: positions[i * 3],
+        y: positions[i * 3 + 1],
+        z: positions[i * 3 + 2],
+        speed: 0.03 + Math.random() * 0.07,
+        phase: Math.random() * Math.PI * 2
       });
     }
+    particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    particleGeo.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+    particleGeo.setAttribute("aAlpha", new THREE.BufferAttribute(alphas, 1));
+    var particleMat = track(new THREE.ShaderMaterial({
+      uniforms: { uOpacity: { value: 0.55 } },
+      transparent: true,
+      depthWrite: false,
+      vertexShader: [
+        "attribute float aSize;",
+        "attribute float aAlpha;",
+        "varying float vAlpha;",
+        "void main(){",
+        "  vAlpha = aAlpha;",
+        "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
+        "  gl_PointSize = aSize * (140.0 / max(0.001, -mv.z));",
+        "  gl_Position = projectionMatrix * mv;",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform float uOpacity;",
+        "varying float vAlpha;",
+        "void main(){",
+        "  float d = length(gl_PointCoord - 0.5);",
+        "  if (d > 0.5) discard;",
+        "  float fall = smoothstep(0.5, 0.08, d);",
+        "  gl_FragColor = vec4(0.76, 0.82, 0.88, vAlpha * fall * uOpacity);",
+        "  #include <tonemapping_fragment>",
+        "  #include <colorspace_fragment>",
+        "}"
+      ].join("\n")
+    }));
+    var particles = new THREE.Points(particleGeo, particleMat);
     root.add(particles);
 
     function placeParticles(amount) {
-      for (var p = 0; p < particleCount; p++) {
-        var seed = seeds[p];
-        dummy.position.set(
-          seed.scatter[0] + (seed.form[0] - seed.scatter[0]) * amount,
-          seed.scatter[1] + (seed.form[1] - seed.scatter[1]) * amount,
-          seed.scatter[2] + (seed.form[2] - seed.scatter[2]) * amount
-        );
-        dummy.scale.setScalar(0.7 + (p % 5) * 0.08);
-        dummy.updateMatrix();
-        particles.setMatrixAt(p, dummy.matrix);
-      }
-      particles.instanceMatrix.needsUpdate = true;
+      gateUniforms.uOpen.value = 0.45 + amount * 0.55;
+      particleMat.uniforms.uOpacity.value = 0.28 + amount * 0.42;
     }
-    placeParticles(opts.reduceMotion ? 1 : 0);
+    placeParticles(opts.reduceMotion ? 1 : 0.35);
 
     (window.AZOOP_MULTIVERSE.destinations || []).forEach(function (dest, index) {
       var group = new THREE.Group();
       group.position.set(dest.position[0], dest.position[1], dest.position[2]);
-      group.scale.setScalar(1.35);
+      group.scale.setScalar(1.08);
       group.userData.dest = dest.id;
       var coreMesh;
       if (dest.id === "software") {
@@ -135,22 +301,21 @@ window.AZOOPMultiverseWorlds = {
         group.add(mesh(new THREE.BoxGeometry(1.1, 0.18, 1.1), blue, 0, 1.7, 0));
         group.add(mesh(new THREE.BoxGeometry(0.7, 0.18, 0.7), orange, 0.2, 2.05, 0));
       } else if (dest.id === "ai") {
-        coreMesh = mesh(new THREE.IcosahedronGeometry(0.95, 0), blue, 0, 0.9, 0);
-        for (var n = 0; n < 6; n++) {
-          group.add(mesh(new THREE.SphereGeometry(0.16, 10, 10), n % 2 ? orange : white, Math.cos(n) * 1.4, 0.9 + Math.sin(n * 1.4) * 0.7, Math.sin(n) * 1.2));
-        }
+        coreMesh = mesh(new THREE.BoxGeometry(1.35, 1.7, 0.28), dark, 0, 0.95, 0);
+        group.add(mesh(new THREE.BoxGeometry(1.05, 0.08, 0.12), blue, 0, 1.35, 0.18));
+        group.add(mesh(new THREE.BoxGeometry(0.72, 0.08, 0.12), orange, -0.1, 1.05, 0.18));
+        group.add(mesh(new THREE.BoxGeometry(0.9, 0.08, 0.12), white, 0.05, 0.75, 0.18));
       } else if (dest.id === "cloud") {
         coreMesh = mesh(new THREE.BoxGeometry(1.8, 0.7, 1.1), silver, 0, 1.1, 0);
         group.add(mesh(new THREE.BoxGeometry(1.2, 0.45, 0.8), white, -0.2, 1.7, 0.1));
-        group.add(mesh(new THREE.SphereGeometry(0.42, 12, 12), glass, 0.7, 1.55, 0));
+        group.add(mesh(new THREE.BoxGeometry(0.7, 0.7, 0.08), glass, 0.7, 1.55, 0.2));
       } else if (dest.id === "health") {
-        coreMesh = mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.5, 24), white, 0, 0.85, 0);
-        group.add(mesh(new THREE.TorusGeometry(1.05, 0.05, 10, 32), blue, 0, 0.85, 0));
-        group.add(mesh(new THREE.BoxGeometry(0.18, 0.7, 0.18), orange, 0, 1.7, 0));
-        group.add(mesh(new THREE.BoxGeometry(0.7, 0.18, 0.18), orange, 0, 1.7, 0));
+        coreMesh = mesh(new THREE.BoxGeometry(1.2, 1.55, 0.7), white, 0, 0.9, 0);
+        group.add(mesh(new THREE.BoxGeometry(0.18, 0.7, 0.18), orange, 0, 1.85, 0));
+        group.add(mesh(new THREE.BoxGeometry(0.7, 0.18, 0.18), orange, 0, 1.85, 0));
       } else {
-        coreMesh = mesh(new THREE.OctahedronGeometry(1.05, 0), orange, 0, 1, 0);
-        group.add(mesh(new THREE.TorusGeometry(1.35, 0.04, 8, 28), white, 0, 1, 0));
+        coreMesh = mesh(new THREE.BoxGeometry(1.45, 1.15, 1.05), orange, 0, 0.85, 0);
+        group.add(mesh(new THREE.BoxGeometry(1.15, 0.12, 0.85), white, 0, 1.55, 0));
       }
       group.add(coreMesh);
       group.add(mesh(new THREE.CylinderGeometry(1.5, 1.6, 0.12, 24), dark, 0, 0.06, 0));
@@ -160,8 +325,8 @@ window.AZOOPMultiverseWorlds = {
       root.add(group);
       destinations.push(group);
       animated.push(function (t) {
-        group.position.y = dest.position[1] + Math.sin(t * 0.8 + index) * 0.12;
-        group.rotation.y = t * 0.15 + index;
+        group.position.y = dest.position[1] + Math.sin(t * 0.35 + index) * 0.04;
+        group.rotation.y = t * 0.04 + index * 0.2;
       });
     });
 
@@ -170,7 +335,7 @@ window.AZOOPMultiverseWorlds = {
     var specs = [
       { id: "spring", x: -7.2, y: 1.1, geo: function () { return new THREE.BoxGeometry(1.5, 1.8, 1.1); }, material: white },
       { id: "microservices", x: -3.6, y: 1.5, geo: function () { return new THREE.BoxGeometry(1.1, 1.1, 1.1); }, material: blue },
-      { id: "api", x: 0, y: 1.3, geo: function () { return new THREE.OctahedronGeometry(0.85, 0); }, material: orange },
+      { id: "api", x: 0, y: 1.3, geo: function () { return new THREE.BoxGeometry(1.15, 1.15, 1.15); }, material: orange },
       { id: "database", x: 3.8, y: 1.0, geo: function () { return new THREE.CylinderGeometry(0.85, 0.85, 1.5, 24); }, material: silver },
       { id: "cloud", x: 7.4, y: 1.8, geo: function () { return new THREE.BoxGeometry(1.8, 0.7, 1.1); }, material: white },
       { id: "containers", x: -5.2, y: 0.7, z: 3.2, geo: function () { return new THREE.BoxGeometry(1.3, 0.9, 0.9); }, material: dark },
@@ -188,7 +353,7 @@ window.AZOOPMultiverseWorlds = {
       engineering.add(group);
       components.push(group);
     });
-    var linkMat = track(new THREE.LineBasicMaterial({ color: 0x7ec8ff, transparent: true, opacity: 0.55 }));
+    var linkMat = track(new THREE.LineBasicMaterial({ color: 0x8aa0b4, transparent: true, opacity: 0.28 }));
     var links = [
       ["spring", "microservices"], ["microservices", "api"], ["api", "database"], ["api", "cloud"],
       ["cloud", "containers"], ["containers", "cicd"], ["cicd", "apps"], ["database", "apps"]
@@ -203,11 +368,15 @@ window.AZOOPMultiverseWorlds = {
       var b = componentPoint(pair[1]);
       var geo = track(new THREE.BufferGeometry().setFromPoints([a, b]));
       engineering.add(new THREE.Line(geo, linkMat));
-      var bead = mesh(new THREE.SphereGeometry(0.08, 8, 8), index % 2 ? orange : blue, a.x, a.y, a.z);
+      var bead = mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), index % 2 ? bronze : silver, a.x, a.y, a.z);
       engineering.add(bead);
       flow.push({ mesh: bead, a: a, b: b, offset: index * 0.12 });
     });
     root.add(engineering);
+    root.add(solid(new THREE.BoxGeometry(24, 0.4, 22), wallMat, 0.4, 7.2, -132, false));
+    root.add(solid(new THREE.BoxGeometry(0.45, 7.1, 22), wallMat, -10.4, 3.55, -132, true));
+    root.add(solid(new THREE.BoxGeometry(0.45, 7.1, 22), wallMat, 11.2, 3.55, -132, true));
+    root.add(solid(new THREE.BoxGeometry(18, 0.05, 0.32), stripBlue, 0.6, 6.92, -128, false));
 
     var intelligence = new THREE.Group();
     intelligence.position.set(4.2, 1.6, -190);
@@ -253,7 +422,7 @@ window.AZOOPMultiverseWorlds = {
     rightScreen.rotation.y = -0.24;
     product.add(leftScreen);
     product.add(rightScreen);
-    product.add(mesh(new THREE.TorusGeometry(4.6, 0.045, 8, 56), mat(0x0b6ec4, { emissive: 0x0b6ec4, emissiveIntensity: 0.2 }), 0, 2.25, -0.4));
+    product.add(mesh(new THREE.BoxGeometry(9.4, 0.06, 0.08), silver, 0, 3.85, -0.55));
     root.add(product);
 
     var loader = new THREE.TextureLoader();
@@ -275,8 +444,9 @@ window.AZOOPMultiverseWorlds = {
     root.add(horizon);
     var futurePortal = new THREE.Group();
     futurePortal.position.set(0, 2.6, -356);
-    futurePortal.add(mesh(new THREE.TorusGeometry(4.4, 0.08, 12, 72), orange, 0, 0, 0));
-    futurePortal.add(mesh(new THREE.TorusGeometry(3.6, 0.04, 10, 64), blue, 0, 0, 0));
+    futurePortal.add(solid(new THREE.BoxGeometry(0.18, 4.8, 0.18), silver, -1.7, 0, 0, false));
+    futurePortal.add(solid(new THREE.BoxGeometry(0.18, 4.8, 0.18), silver, 1.7, 0, 0, false));
+    futurePortal.add(solid(new THREE.BoxGeometry(3.6, 0.14, 0.18), silver, 0, 2.35, 0, false));
     root.add(futurePortal);
 
     return {
@@ -285,11 +455,11 @@ window.AZOOPMultiverseWorlds = {
       components: components,
       setParticleForm: placeParticles,
       setPortalScale: function (amount) {
-        portal.scale.setScalar(0.72 + amount * 0.28);
+        gateUniforms.uOpen.value = 0.45 + amount * 0.55;
       },
       highlight: function (id) {
         destinations.forEach(function (group) {
-          group.scale.setScalar(group.userData.dest === id ? 1.5 : 1.35);
+          group.scale.setScalar(group.userData.dest === id ? 1.22 : 1.08);
         });
       },
       highlightComponent: function (id) {
@@ -301,8 +471,15 @@ window.AZOOPMultiverseWorlds = {
         if (reduceMotion) return;
         var t = time * 0.001;
         animated.forEach(function (fn) { fn(t); });
-        portal.rotation.y = Math.sin(t * 0.18) * 0.05;
-        stars.rotation.y = t * 0.01;
+        gateUniforms.uTime.value = t;
+        shaftUniforms.uTime.value = t;
+        warmShaft.uniforms.uTime.value = t;
+        var attr = particles.geometry.getAttribute("position");
+        for (var d = 0; d < drift.length; d++) {
+          attr.array[d * 3] = drift[d].x + Math.sin(t * drift[d].speed + drift[d].phase) * 0.18;
+          attr.array[d * 3 + 1] = drift[d].y + Math.sin(t * drift[d].speed * 0.7 + drift[d].phase) * 0.08;
+        }
+        attr.needsUpdate = true;
         flow.forEach(function (item) {
           var u = (t * 0.25 + item.offset) % 1;
           item.mesh.position.lerpVectors(item.a, item.b, u);

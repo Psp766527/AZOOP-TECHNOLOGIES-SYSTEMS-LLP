@@ -4,13 +4,13 @@ window.AZOOPRobotModel = {
     var root = new THREE.Group();
     root.name = "azoop-robot";
 
-    var body = new THREE.MeshStandardMaterial({ color: 0xf7fafc, metalness: 0.42, roughness: 0.24 });
-    var plate = new THREE.MeshStandardMaterial({ color: 0xd9e2ec, metalness: 0.48, roughness: 0.28 });
-    var joint = new THREE.MeshStandardMaterial({ color: 0xb7c3d1, metalness: 0.62, roughness: 0.28 });
-    var dark = new THREE.MeshStandardMaterial({ color: 0x101826, metalness: 0.45, roughness: 0.4 });
-    var blue = new THREE.MeshStandardMaterial({ color: 0x0b6ec4, metalness: 0.55, roughness: 0.28, emissive: 0x0b6ec4, emissiveIntensity: 0.18 });
-    var orange = new THREE.MeshStandardMaterial({ color: 0xf08a12, metalness: 0.4, roughness: 0.32, emissive: 0xf08a12, emissiveIntensity: 0.22 });
-    var eyeMat = new THREE.MeshStandardMaterial({ color: 0x9fd0ff, emissive: 0x7ec8ff, emissiveIntensity: 1.4, metalness: 0.2, roughness: 0.2 });
+    var body = new THREE.MeshPhysicalMaterial({ color: 0xc5ced6, metalness: 0.82, roughness: 0.28, clearcoat: 0.35 });
+    var plate = new THREE.MeshPhysicalMaterial({ color: 0x9aa7b3, metalness: 0.78, roughness: 0.32 });
+    var joint = new THREE.MeshStandardMaterial({ color: 0x6d7b88, metalness: 0.86, roughness: 0.3 });
+    var dark = new THREE.MeshStandardMaterial({ color: 0x171e27, metalness: 0.7, roughness: 0.36 });
+    var blue = new THREE.MeshStandardMaterial({ color: 0x1a4f86, metalness: 0.7, roughness: 0.3, emissive: 0x0b6ec4, emissiveIntensity: 0.08 });
+    var orange = new THREE.MeshStandardMaterial({ color: 0x8a5414, metalness: 0.62, roughness: 0.34, emissive: 0xc46d12, emissiveIntensity: 0.08 });
+    var eyeMat = new THREE.MeshStandardMaterial({ color: 0x8eb6d4, emissive: 0x6aa0c8, emissiveIntensity: 0.55, metalness: 0.2, roughness: 0.25 });
     var shadowMat = new THREE.MeshBasicMaterial({ color: 0x07111f, transparent: true, opacity: 0.22, depthWrite: false });
 
     function mesh(geo, mat, x, y, z) {

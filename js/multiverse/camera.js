@@ -44,7 +44,7 @@ window.AZOOPMultiverseCamera = {
             look = mixVec(look, dest.position, 0.82);
           }
         }
-        var fov = state.id === "home" ? 40 : (state.id === "products" ? 38 : 42);
+        var fov = state.id === "home" ? 36 : (state.id === "products" ? 38 : 42);
         return { section: state.id, next: state.next, local: state.local, pos: pos, look: look, fov: fov };
       }
     };

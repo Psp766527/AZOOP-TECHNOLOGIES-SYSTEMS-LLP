@@ -21,12 +21,15 @@
   var formed = reduceMotion ? 1 : 0;
   var introStart = 0;
   var mouse = { x: 0, y: 0 };
-  var current = { pos: [1.8, 2.45, 12.4], look: [0.2, 2.2, -6] };
+  var current = { pos: [-2.9, 1.88, 12.8], look: [6.6, 2.24, -7.6] };
   var robotNow = { x: 2.5, y: 0, z: 3.6, yaw: -0.35 };
   var hoverComponent = null;
   var lights = [];
   var raycaster = null;
   var pointer = null;
+  var envMap = null;
+  var lastFrame = 0;
+  var qualityScale = 1;
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -59,8 +62,8 @@
     if (!renderer) return;
     var w = window.innerWidth;
     var h = window.innerHeight;
-    var ratio = Math.min(window.devicePixelRatio || 1, mode() === "mobile" ? 1.15 : 1.5);
-    renderer.setPixelRatio(ratio);
+    var ratio = Math.min(window.devicePixelRatio || 1, mode() === "mobile" ? 1.15 : 1.5) * qualityScale;
+    renderer.setPixelRatio(Math.max(1, ratio));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -79,7 +82,8 @@
   function hideRobot(section) {
     var menu = document.getElementById("navLinks");
     if (menu && menu.classList.contains("open")) return true;
-    if (mode() === "mobile" && section !== "home" && section !== "vision") return true;
+    if (section === "home" || section === "lab") return true;
+    if (mode() === "mobile" && section !== "vision") return true;
     return !robotFor(section);
   }
 
@@ -87,12 +91,17 @@
     if (disposed) return;
     frame = requestAnimationFrame(tick);
     if (!visible || document.hidden) return;
+    if (lastFrame && time - lastFrame > 34 && qualityScale > 0.72) {
+      qualityScale = 0.75;
+      resize();
+    }
+    lastFrame = time;
 
     var motionOff = reduceMotion || paused || ui.isPaused();
     var intro = 1;
     if (!motionOff && introStart) {
-      intro = Math.min(1, (time - introStart) / 2200);
-      formed = Math.min(1, (time - introStart) / 1800);
+      intro = Math.min(1, (time - introStart) / 2800);
+      formed = Math.min(1, (time - introStart) / 2400);
       worlds.setParticleForm(formed);
       worlds.setPortalScale(formed);
     } else {
@@ -110,6 +119,10 @@
         start.pos[1] + (sample.pos[1] - start.pos[1]) * intro,
         start.pos[2] + (sample.pos[2] - start.pos[2]) * intro
       ];
+    }
+    if (sample.section === "home" && mode() === "mobile") {
+      sample.pos = [sample.pos[0] + 1.15, sample.pos[1] + 0.12, sample.pos[2] + 1.8];
+      sample.look = [sample.look[0] - 0.7, sample.look[1] + 0.35, sample.look[2]];
     }
     var follow = motionOff ? 1 : 0.08;
     if (camera.fov !== sample.fov) {
@@ -131,9 +144,9 @@
 
     var bright = sample.section === "partner" || sample.section === "about" || sample.section === "work" || sample.section === "vision" || sample.section === "contact";
     var care = sample.section === "products";
-    scene.fog.color.set(care ? 0xd7e6f2 : (bright ? 0xe8eef4 : 0x07111f));
-    scene.background.set(care ? 0xd7e6f2 : (bright ? 0xe8eef4 : 0x07111f));
-    scene.fog.density = care ? 0.01 : (mode() === "mobile" ? 0.018 : 0.011);
+    scene.fog.color.set(care ? 0xd7e6f2 : (bright ? 0xe8eef4 : 0x0c1218));
+    scene.background.set(care ? 0xd7e6f2 : (bright ? 0xe8eef4 : 0x0c1218));
+    scene.fog.density = care ? 0.01 : (sample.section === "home" ? (mode() === "mobile" ? 0.012 : 0.0065) : (mode() === "mobile" ? 0.018 : 0.01));
     document.body.classList.toggle("world-bright", bright);
     document.body.classList.toggle("world-care", care);
     document.body.setAttribute("data-world", sample.section);
@@ -205,6 +218,7 @@
     window.removeEventListener("pagehide", cleanup);
     if (worlds) worlds.dispose();
     if (robot && robot.userData.dispose) robot.userData.dispose();
+    if (envMap) envMap.dispose();
     if (renderer) {
       renderer.dispose();
       renderer.forceContextLoss();
@@ -227,31 +241,55 @@
 
     var mobile = mode() === "mobile";
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !mobile, powerPreference: "high-performance" });
-    renderer.setClearColor(0x07111f, 1);
+    renderer.setClearColor(0x0c1218, 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.26;
+    renderer.shadowMap.enabled = !mobile;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x07111f);
-    scene.fog = new THREE.FogExp2(0x07111f, mobile ? 0.018 : 0.012);
-    camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 220);
-    camera.position.set(1.8, 2.45, 12.4);
+    scene.background = new THREE.Color(0x0c1218);
+    scene.fog = new THREE.FogExp2(0x0c1218, mobile ? 0.016 : 0.009);
+    camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 220);
+    camera.position.set(-2.9, 1.88, 12.8);
+    envMap = createStudioEnvironment(THREE, renderer);
+    scene.environment = envMap;
 
-    var hemi = new THREE.HemisphereLight(0xffffff, 0x1b3148, 1.15);
-    hemi.userData.base = 1.15;
+    var hemi = new THREE.HemisphereLight(0xd7e4f0, 0x1c242c, 0.78);
+    hemi.userData.base = 0.78;
     scene.add(hemi);
-    var key = new THREE.DirectionalLight(0xffffff, 1.35);
-    key.position.set(4, 8, 6);
-    key.userData.base = 1.35;
+    var key = new THREE.DirectionalLight(0xf3efe6, 1.55);
+    key.position.set(-4.2, 10.5, 7.5);
+    key.userData.base = 1.55;
+    key.castShadow = !mobile;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 42;
+    key.shadow.camera.left = -16;
+    key.shadow.camera.right = 16;
+    key.shadow.camera.top = 16;
+    key.shadow.camera.bottom = -10;
+    key.shadow.bias = -0.0015;
+    key.shadow.normalBias = 0.03;
     scene.add(key);
-    var blueLight = new THREE.PointLight(0x0b6ec4, 22, 46);
-    blueLight.position.set(-4, 4, -4);
-    blueLight.userData.base = 22;
+    var fill = new THREE.DirectionalLight(0x9eb6cc, 0.42);
+    fill.position.set(8, 4.5, 2);
+    fill.userData.base = 0.42;
+    scene.add(fill);
+    var blueLight = new THREE.PointLight(0x6aa0c8, 5.2, 18, 2);
+    blueLight.position.set(3.1, 6.4, 0.8);
+    blueLight.userData.base = 5.2;
     scene.add(blueLight);
-    var orangeLight = new THREE.PointLight(0xf08a12, 16, 36);
-    orangeLight.position.set(3.2, 2.6, -5.2);
-    orangeLight.userData.base = 16;
+    var orangeLight = new THREE.PointLight(0xc8894a, 4.4, 16, 2);
+    orangeLight.position.set(6.5, 2.8, -9.4);
+    orangeLight.userData.base = 4.4;
     scene.add(orangeLight);
-    lights = [hemi, key, blueLight, orangeLight];
+    var labLight = new THREE.PointLight(0xd7e2ec, 7.5, 30, 2);
+    labLight.position.set(0.8, 5.6, -128);
+    labLight.userData.base = 7.5;
+    scene.add(labLight);
+    lights = [hemi, key, fill, blueLight, orangeLight, labLight];
 
     worlds = window.AZOOPMultiverseWorlds.create(THREE, {
       mobile: mobile,
@@ -303,6 +341,38 @@
         document.body.classList.add("no-webgl");
         canvas.hidden = true;
       });
+  }
+
+  function createStudioEnvironment(THREE, renderer) {
+    var canvasEl = document.createElement("canvas");
+    canvasEl.width = 1024;
+    canvasEl.height = 512;
+    var ctx = canvasEl.getContext("2d");
+    var sky = ctx.createLinearGradient(0, 0, 0, 512);
+    sky.addColorStop(0, "#243444");
+    sky.addColorStop(0.42, "#121a22");
+    sky.addColorStop(0.58, "#182028");
+    sky.addColorStop(1, "#0a0e12");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, 1024, 512);
+    var cool = ctx.createRadialGradient(740, 120, 12, 740, 120, 210);
+    cool.addColorStop(0, "rgba(168, 206, 232, 0.95)");
+    cool.addColorStop(1, "rgba(18, 32, 48, 0)");
+    ctx.fillStyle = cool;
+    ctx.fillRect(500, 0, 420, 280);
+    var warm = ctx.createRadialGradient(250, 310, 10, 250, 310, 160);
+    warm.addColorStop(0, "rgba(214, 150, 78, 0.72)");
+    warm.addColorStop(1, "rgba(30, 18, 8, 0)");
+    ctx.fillStyle = warm;
+    ctx.fillRect(80, 180, 320, 240);
+    var texture = new THREE.CanvasTexture(canvasEl);
+    texture.mapping = THREE.EquirectangularReflectionMapping;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    var target = pmrem.fromEquirectangular(texture);
+    pmrem.dispose();
+    texture.dispose();
+    return target.texture;
   }
 
   if ("requestIdleCallback" in window) requestIdleCallback(boot, { timeout: 900 });

@@ -48,6 +48,14 @@ body.multiverse.world-bright .menu span:after { background: var(--ink); }
     #07111f;
 }
 body.webgl-on .world-fallback { display: none; }
+body.multiverse.webgl-on:not(.world-bright):not(.world-care)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 12, 18, 0.94) 0%, rgba(8, 12, 18, 0.86) 34%, rgba(8, 12, 18, 0.28) 50%, transparent 66%);
+}
 body.multiverse main,
 body.multiverse .site-header,
 body.multiverse .site-footer,
@@ -68,7 +76,10 @@ body.multiverse .site-header { position: sticky; }
   width: min(640px, calc(100% - 48px));
   margin: 0 auto 0 6vw;
   padding: 22px 24px;
-  background: rgba(7, 17, 31, 0.62);
+  background: rgba(8, 12, 18, 0.42);
+}
+.gateway .world-hud {
+  background: linear-gradient(90deg, rgba(8, 12, 18, 0.72), rgba(8, 12, 18, 0.38));
 }
 body.world-bright .world-hud {
   background: rgba(246, 244, 239, 0.88);
@@ -298,6 +309,9 @@ body.world-bright .nav-cta { background: var(--navy); color: white; }
   .world-label { width: calc(100% - 32px); }
   .world-label { left: 16px; }
   .gateway h1 { font-size: 40px; }
+  body.multiverse.webgl-on:not(.world-bright):not(.world-care)::after {
+    background: linear-gradient(180deg, rgba(8, 12, 18, 0.18) 0%, rgba(8, 12, 18, 0.42) 38%, rgba(8, 12, 18, 0.84) 100%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .world { min-height: auto; }
