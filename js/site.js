@@ -49,28 +49,32 @@
   });
 
   var stages = Array.prototype.slice.call(document.querySelectorAll(".stage"));
-  var stageObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) entry.target.classList.add("is-active");
+  var journeyVisual = document.getElementById("journeyVisual");
+  var journeyCaption = document.getElementById("journeyCaption");
+  var journeyCaptions = {
+    discover: "Curiosity first: the problem, the people, the constraint.",
+    imagine: "A direction before a feature list.",
+    engineer: "Software and systems that can be operated.",
+    launch: "Put the work into use and stay close to it.",
+    evolve: "Keep improving as people and technology change."
+  };
+
+  function updateJourneyStage() {
+    if (!stages.length) return;
+    var best = stages[0];
+    var marker = window.innerHeight * 0.38;
+    stages.forEach(function (stage) {
+      if (stage.getBoundingClientRect().top <= marker) best = stage;
     });
-  }, { threshold: 0.2 });
-  stages.forEach(function (stage) { stageObserver.observe(stage); });
+    stages.forEach(function (stage) {
+      stage.classList.toggle("is-active", stage === best);
+    });
+    if (journeyVisual) journeyVisual.setAttribute("data-active", best.id);
+    if (journeyCaption && journeyCaptions[best.id]) journeyCaption.textContent = journeyCaptions[best.id];
+  }
 
   function drawJourney() {
-    var path = document.getElementById("journeyDraw");
-    var section = document.getElementById("journey");
-    if (!path || !section) return;
-    var length = path.getTotalLength();
-    path.style.strokeDasharray = String(length);
-    if (reduceMotion) {
-      path.style.strokeDashoffset = "0";
-      return;
-    }
-    var rect = section.getBoundingClientRect();
-    var view = window.innerHeight;
-    var progressValue = 1 - (rect.bottom - view * 0.35) / (rect.height + view * 0.3);
-    progressValue = Math.max(0, Math.min(1, progressValue));
-    path.style.strokeDashoffset = String(length * (1 - progressValue));
+    updateJourneyStage();
   }
 
   function parallaxHero() {
